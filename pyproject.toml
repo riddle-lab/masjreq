@@ -45,6 +45,13 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 
+[tool.ruff.lint.per-file-ignores]
+# Seed/fixture narrative strings intentionally exceed line length.
+"src/data360/contexts/fixtures.py" = ["E501"]
+"src/data360/contexts/gold_fixtures.py" = ["E501"]
+"src/data360/contexts/seed_contexts.py" = ["E501"]
+"src/data360/contexts/runtime/evaluators.py" = ["E501"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"

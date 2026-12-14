@@ -58,4 +58,8 @@ def test_login_and_chat_stub() -> None:
     assert login.json()["landing"] == "/b/today"
     chat = client.post("/api/v1/chat/ask", json={"question": "Headroom for Bank X?"})
     assert chat.status_code == 200
-    assert chat.json()["status"] == "stub"
+    # Workstream D wires chat runtime: status is ok (was foundation stub).
+    body = chat.json()
+    assert body["status"] == "ok"
+    assert body["decision"] in {"approve", "refer", "block"}
+    assert client.get("/api/v1/contexts/status").json()["ready"] is True
