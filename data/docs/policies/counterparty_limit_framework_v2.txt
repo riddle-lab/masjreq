@@ -1,0 +1,18 @@
+Counterparty Limit Framework — Version 2.0 (text extract)
+=========================================================
+
+Document ID: POL-CPTY-LIMIT-2026-v2 | Owner: Treasury Risk | Effective: 2026-06-01 | Status: AUTHORITATIVE
+
+Supersedes: POL-CPTY-LIMIT-2024-v1. Change summary: raise refer band start to 80%; require netting of eligible CSA collateral; align product taxonomy to FX_DERIV / MM / IRS / REPO.
+
+Terminology: prefer 'Available Headroom' (= Limit − Net Exposure). Legacy phrase 'Unused Capacity' may still appear in desk notes.
+
+Net Exposure = Current MTM + Potential Future Exposure − Eligible Collateral Held.
+
+PFE = Notional (AED equivalent) × product PFE factor (FX swap default 0.10 unless product schedule says otherwise).
+
+Decision matrix (enterprise): utilization < 80% → Approve; 80%–100% → Refer; >100% → Block unless an approved temporary excess exception exists.
+
+CONFIDENTIAL — Internal use. Overlaps with desk guideline DXB-FX-LIMIT-NOTE which still quotes an 85% refer threshold; enterprise policy prevails for pre-deal checks.
+
+Ownership: Treasury Risk is policy owner; Market Risk retains monitoring dashboards. Both groups historically claimed stewardship — resolve via governance committee.
