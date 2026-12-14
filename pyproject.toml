@@ -35,6 +35,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/data360"]
 
+# Agent YAML definitions must ship with the package (Workstream F).
+[tool.hatch.build.targets.wheel.force-include]
+"src/data360/agents/definitions" = "data360/agents/definitions"
+
 [tool.uv]
 package = true
 

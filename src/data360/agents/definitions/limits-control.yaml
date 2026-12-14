@@ -1,0 +1,42 @@
+id: agent-limits-control
+name: Limits and Control Agent
+category: treasury
+role: >
+  Evaluate counterparty limit headroom, collateral CSA coverage and temporary
+  excess exceptions before deal booking.
+description: Pre-deal limit check and exception routing.
+model: deterministic-local
+autonomy_level: assisted
+context_bindings:
+  - CTX-CPTY-LIMIT-001
+tools:
+  - name: get_limit_headroom
+    description: Compute limit utilization and available headroom for a counterparty.
+    read_only: true
+    impact: low
+  - name: get_csa_collateral
+    description: Read CSA collateral schedule and thresholds.
+    read_only: true
+    impact: low
+  - name: request_temp_excess
+    description: Request temporary limit excess (high-impact, needs approval).
+    read_only: false
+    requires_approval: true
+    impact: high
+guardrails:
+  no_sql_writes: true
+  no_shell: true
+  pii_redaction: true
+  data_residency: in_bank_only
+  max_tool_calls: 8
+human_approval:
+  required_for:
+    - request_temp_excess
+  approver_roles:
+    - risk_manager
+runtime_hints:
+  - mcp
+  - openai_tools
+  - google_adk
+  - databricks_genie
+  - langgraph
