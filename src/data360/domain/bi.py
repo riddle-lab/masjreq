@@ -9,8 +9,11 @@ class DashboardTile(BaseModel):
     use_case_id: str
     title: str
     primary_metric: MetricValue
-    status: str = "ok"
+    status: str = "ok"  # ok | amber | breach
     href: str = ""
+    subtitle: str | None = None
+    delta_label: str | None = None
+    secondary_metrics: list[MetricValue] = Field(default_factory=list)
 
 
 class DashboardSnapshot(BaseModel):

@@ -12,6 +12,9 @@ __pycache__/
 # Generated data (local lakehouse, exports, checkpoints, artifacts)
 # Anchored to the repo root so the /data console route stays tracked.
 /data/
+# Keep WS-A hero ground truth tracked so BI fixtures stay aligned in CI/clones.
+!/data/ground_truth/
+!/data/ground_truth/**
 *.parquet
 *.parquet.crc
 
