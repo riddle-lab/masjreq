@@ -1,0 +1,10 @@
+Credit Fraud Rules
+==================
+
+Owner: Fraud Risk | Doc: RULE-FRAUD-RET-2026
+
+Hard stop: velocity of >3 applications in 7 days for same CIF.
+
+Soft flag: bureau inquiries ≥ 4 in 90 days → manual review.
+
+Duplicate application IDs must collapse to earliest submission.

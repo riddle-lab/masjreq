@@ -1,0 +1,3 @@
+signal_id,entity_ref,signal_type,old_value,new_value,source,observed_at,ingested_to_flexcube
+SIG-RATING-BNKY,CUST_9910,RATING_DOWNGRADE,A-,BBB+,EXT_WATCHLIST,2026-12-12T08:00:00Z,N
+SIG-NEWS-BNKX,BNKX,NEWS_WATCH,,Elevated funding costs noted in regional press,NEWS_WIRE,2026-12-13T16:20:00Z,N
