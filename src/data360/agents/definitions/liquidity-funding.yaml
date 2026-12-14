@@ -1,0 +1,42 @@
+id: agent-liquidity-funding
+name: Liquidity and Funding Agent
+category: treasury
+role: >
+  Advise on daily funding — place surplus, hold cash, or cover gaps using
+  nostro balances, HQLA and money-market deal book.
+description: Funding & liquidity planner for AED/USD desks.
+model: deterministic-local
+autonomy_level: assisted
+context_bindings:
+  - CTX-FUNDING-LIQUIDITY-001
+tools:
+  - name: get_nostro_balances
+    description: Read cash and nostro balances by currency.
+    read_only: true
+    impact: low
+  - name: get_funding_gap_ladder
+    description: Compute funding gap by tenor bucket.
+    read_only: true
+    impact: low
+  - name: propose_placement
+    description: Propose overnight placement or borrow (approval for execution).
+    read_only: false
+    requires_approval: true
+    impact: high
+guardrails:
+  no_sql_writes: true
+  no_shell: true
+  pii_redaction: true
+  data_residency: in_bank_only
+  max_tool_calls: 10
+human_approval:
+  required_for:
+    - propose_placement
+  approver_roles:
+    - treasury_manager
+runtime_hints:
+  - mcp
+  - openai_tools
+  - google_adk
+  - databricks_genie
+  - langgraph

@@ -1,0 +1,33 @@
+id: agent-lineage
+name: Lineage Agent
+category: data_engineering
+role: Trace column and table lineage from source systems through medallion to contexts.
+description: Lineage explorer agent for impact analysis.
+model: deterministic-local
+autonomy_level: assisted
+context_bindings: []
+tools:
+  - name: get_lineage_fragment
+    description: Return upstream/downstream lineage for a DP or table ref.
+    read_only: true
+    impact: low
+  - name: impact_analysis
+    description: List consumers impacted by a schema change.
+    read_only: true
+    impact: low
+guardrails:
+  no_sql_writes: true
+  no_shell: true
+  pii_redaction: true
+  data_residency: in_bank_only
+  max_tool_calls: 8
+human_approval:
+  required_for: []
+  approver_roles:
+    - data_engineer
+runtime_hints:
+  - mcp
+  - openai_tools
+  - google_adk
+  - databricks_genie
+  - langgraph
