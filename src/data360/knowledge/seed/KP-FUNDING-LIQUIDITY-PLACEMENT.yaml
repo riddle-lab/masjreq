@@ -1,0 +1,219 @@
+id: KP-FUNDING-LIQUIDITY-PLACEMENT
+name: Funding and liquidity placement
+domain: treasury
+status: approved
+version: 1.0.0
+owner: Treasury ALM
+business_summary: Decide whether to place overnight, borrow, hold or escalate based
+  on cash surplus/gap and LCR buffer.
+business_unit: Treasury
+confidence_overall: high
+sub_domain: liquidity
+category: ''
+taxonomy: []
+description: ''
+keywords:
+- funding
+- liquidity
+- LCR
+- placement
+- gap
+synonyms:
+- cash placement
+- funding plan
+entities:
+- entity: CashPosition
+  attributes:
+  - nostro_balance
+  - currency
+  definition: ''
+- entity: MaturityLadder
+  attributes:
+  - tenor_bucket
+  - gap_aed
+  definition: ''
+- entity: HQLA
+  attributes:
+  - hqla_aed
+  - encumbered
+  definition: ''
+derived_terms:
+- term: Net cash
+  definition: ''
+  business_formula: nostros + expected_in - expected_out
+  uses:
+  - nostros
+  - expected_in
+  - expected_out
+- term: LCR headroom
+  definition: ''
+  business_formula: HQLA / net_outflows
+  uses:
+  - HQLA
+  - net_outflows
+decisions_supported:
+- place_overnight
+- borrow
+- hold
+- escalate
+rules:
+- id: R1
+  name: Surplus overnight placement
+  business_rule: If AED surplus at maturity and LCR is at or above the internal buffer,
+    prefer overnight placement with an approved counterparty.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies: []
+  sequence: 1
+  if_rule_fails:
+    decision: hold
+    reason: Insufficient LCR headroom
+  source: null
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Funding strategy rules
+    factors: []
+- id: R2
+  name: Funding gap
+  business_rule: If a 1W–1M tenor bucket shows a funding gap beyond tolerance, borrow
+    via MM or repo before FX swap funding unless cheaper all-in after limit check.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies:
+  - R1
+  sequence: 2
+  if_rule_fails:
+    decision: escalate
+    reason: Lines insufficient for gap
+  source: null
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Funding strategy rules
+    factors: []
+- id: R3
+  name: LCR buffer breach risk
+  business_rule: If projected LCR falls below the internal buffer, hold surplus and
+    escalate to liquidity risk.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies:
+  - R2
+  sequence: 3
+  if_rule_fails:
+    decision: escalate
+    reason: LCR buffer at risk
+  source: null
+  confidence:
+    level: medium
+    score: 0.62
+    rationale: Cross-doc with liquidity risk policy
+    factors: []
+thresholds_and_limits:
+- name: lcr_internal_buffer
+  value: '1.10'
+  unit: ratio
+  description: ''
+  applies_to: ''
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+- name: gap_tolerance_aed
+  value: '5000000'
+  unit: AED
+  description: ''
+  applies_to: ''
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+exceptions:
+- name: Intraday stress
+  if_exception_applies: Liquidity contingency playbook is activated by ALCO chair.
+  if_exception_fails: Without contingency activation, standard placement rules apply.
+  decision: escalate
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+decision_flow:
+  source: extracted
+  steps:
+  - measure_cash
+  - build_ladder
+  - check_lcr
+  - decide_placement
+  nodes: []
+final_decision_logic:
+  decision_order:
+  - place_overnight
+  - borrow
+  - hold
+  - escalate
+  possible_decisions:
+  - place_overnight
+  - borrow
+  - hold
+  - escalate
+required_data_inputs: []
+source:
+  document_id: DOC-FUNDING_STRATEGY_RULES
+  document_name: funding_strategy_rules
+  document_version: '1'
+  section: ''
+  page: 1
+  snippet: ''
+  location: p.1
+source_sections: []
+governance:
+  owner: Treasury ALM
+  owning_function: ''
+  steward: ''
+  business_unit: Treasury
+  status: approved
+  version: 1.0.0
+  created_at: ''
+  created_by: ''
+  last_changed_at: ''
+  last_changed_by: ''
+  last_reviewed_at: ''
+  last_reviewed_by: ''
+  approved_at: '2026-12-14T00:00:00Z'
+  approved_by: governance_lead
+  effective_from: '2026-01-01'
+  expiry_date: '2027-01-01'
+  review_cadence: 6_months
+  authoritative: true
+  shared_with_bus: []
+  requires_supervisor: false
+confidence:
+  level: high
+  score: 0.9
+  rationale: Seeded funding/liquidity KP
+  factors: []
+audit_trail: []
+config_version: 1.0.0
+extractor: seed
+source_fingerprint: seed-funding
+use_cases:
+- UC-FUNDING-LIQUIDITY

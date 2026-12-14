@@ -50,7 +50,9 @@ def test_health_and_stub_routers() -> None:
     connectors = client.get("/api/v1/connectors/").json()
     assert len(connectors) >= 8
     assert client.get("/api/v1/agents/status").json()["status"] == "ok"
-    assert client.get("/api/v1/ai/status").json()["status"] == "ok"
+    ai_status = client.get("/api/v1/ai/status").json()
+    assert ai_status["workstream"] == "ai"
+    assert ai_status["status"] == "ok"
 
 
 @pytest.mark.unit

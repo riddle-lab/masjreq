@@ -1,0 +1,215 @@
+id: KP-FX-DAILY-PNL-CONTROLS
+name: FX daily PnL controls
+domain: treasury
+status: approved
+version: 1.0.0
+owner: FX Desk Control
+business_summary: Accept, investigate or escalate daily FX PnL based on attribution
+  residual, valuation completeness and double-count recon.
+business_unit: Treasury
+confidence_overall: high
+sub_domain: fx_pnl
+category: ''
+taxonomy: []
+description: ''
+keywords:
+- FX
+- PnL
+- attribution
+- valuation
+- desk control
+synonyms:
+- daily profit and loss
+- MTM PnL
+entities:
+- entity: FXTrade
+  attributes:
+  - trade_id
+  - pair
+  - notional
+  definition: ''
+- entity: PnLAttribution
+  attributes:
+  - realized
+  - unrealized
+  - carry
+  - other
+  definition: ''
+- entity: ValuationRun
+  attributes:
+  - run_id
+  - as_of
+  - rate_source
+  definition: ''
+derived_terms:
+- term: Daily PnL
+  definition: ''
+  business_formula: realized + unrealized_mtm_change + carry
+  uses:
+  - realized
+  - unrealized_mtm_change
+  - carry
+decisions_supported:
+- accept
+- investigate
+- escalate
+rules:
+- id: R1
+  name: Attribution residual tolerance
+  business_rule: If the unexplained Other attribution bucket exceeds AED 50,000, investigate
+    before accepting daily PnL.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies: []
+  sequence: 1
+  if_rule_fails:
+    decision: investigate
+    reason: Attribution residual above tolerance
+  source: null
+  confidence:
+    level: high
+    score: 0.9
+    rationale: FX PnL control policy
+    factors: []
+- id: R2
+  name: Valuation completeness
+  business_rule: Do not accept daily PnL if the EOD valuation run is incomplete or
+    rate snapshot time skew exceeds 15 minutes.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies:
+  - R1
+  sequence: 2
+  if_rule_fails:
+    decision: escalate
+    reason: Valuation incomplete or skewed
+  source: null
+  confidence:
+    level: high
+    score: 0.9
+    rationale: FX PnL control policy
+    factors: []
+- id: R3
+  name: Double-count check
+  business_rule: If the same economic trade appears in parallel booking systems without
+    a cancel/amend link, escalate for recon.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies:
+  - R2
+  sequence: 3
+  if_rule_fails:
+    decision: escalate
+    reason: Potential double count across systems
+  source: null
+  confidence:
+    level: medium
+    score: 0.62
+    rationale: Operational control from parallel-system risk
+    factors: []
+thresholds_and_limits:
+- name: attribution_other_tolerance_aed
+  value: '50000'
+  unit: AED
+  description: ''
+  applies_to: ''
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+- name: rate_snapshot_skew_minutes
+  value: '15'
+  unit: minutes
+  description: ''
+  applies_to: ''
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+exceptions:
+- name: Known system outage
+  if_exception_applies: Control tower logs a known feed outage and desk head signs
+    off same day.
+  if_exception_fails: Without same-day sign-off, escalate residual breaks.
+  decision: accept
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+decision_flow:
+  source: extracted
+  steps:
+  - run_valuation
+  - attribute_pnl
+  - recon_check
+  - accept_or_escalate
+  nodes: []
+final_decision_logic:
+  decision_order:
+  - accept
+  - investigate
+  - escalate
+  possible_decisions:
+  - accept
+  - investigate
+  - escalate
+required_data_inputs: []
+source:
+  document_id: DOC-FX_TRADING_LIMITS_PNL_CONTROL
+  document_name: fx_trading_limits_pnl_control
+  document_version: '1'
+  section: ''
+  page: 1
+  snippet: ''
+  location: p.1
+source_sections: []
+governance:
+  owner: FX Desk Control
+  owning_function: ''
+  steward: ''
+  business_unit: Treasury
+  status: approved
+  version: 1.0.0
+  created_at: ''
+  created_by: ''
+  last_changed_at: ''
+  last_changed_by: ''
+  last_reviewed_at: ''
+  last_reviewed_by: ''
+  approved_at: '2026-12-14T00:00:00Z'
+  approved_by: governance_lead
+  effective_from: '2026-01-01'
+  expiry_date: '2027-01-01'
+  review_cadence: 12_months
+  authoritative: true
+  shared_with_bus: []
+  requires_supervisor: false
+confidence:
+  level: high
+  score: 0.9
+  rationale: Seeded FX daily PnL controls KP
+  factors: []
+audit_trail: []
+config_version: 1.0.0
+extractor: seed
+source_fingerprint: seed-fx
+use_cases:
+- UC-FX-DAILY-PNL
