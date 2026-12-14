@@ -1,0 +1,23 @@
+id: medallion-mashreq
+name: Mashreq Medallion Bronze → Silver → Gold
+description: >
+  Declarative demo pipeline. Ingests Workstream A sources, harmonizes IDs,
+  applies DQ with quarantine, and publishes certified Gold data products.
+stages:
+  - id: bronze.ingest
+    layer: bronze
+    name: Bronze raw ingest
+    depends_on: []
+  - id: silver.harmonize
+    layer: silver
+    name: Silver harmonization & DQ
+    depends_on: [bronze.ingest]
+  - id: gold.publish
+    layer: gold
+    name: Gold data products
+    depends_on: [silver.harmonize]
+edges:
+  - from: bronze.ingest
+    to: silver.harmonize
+  - from: silver.harmonize
+    to: gold.publish

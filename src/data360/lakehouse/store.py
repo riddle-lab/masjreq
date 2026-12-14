@@ -92,10 +92,7 @@ class DeltaLiteStore:
         if isinstance(rows, pa.Table):
             arrow = rows
         else:
-            if not rows:
-                arrow = pa.table({})
-            else:
-                arrow = pa.Table.from_pylist(rows)
+            arrow = pa.table({}) if not rows else pa.Table.from_pylist(rows)
 
         if mode == "append" and meta["current_version"] >= 0:
             prior = self.read_arrow(layer, table)
@@ -111,9 +108,7 @@ class DeltaLiteStore:
         data_path = vdir / "data.parquet"
         pq.write_table(arrow, data_path)
 
-        schema = {
-            name: str(arrow.schema.field(name).type) for name in arrow.column_names
-        }
+        schema = {name: str(arrow.schema.field(name).type) for name in arrow.column_names}
         if schema_hint:
             schema.update(schema_hint)
 
@@ -143,7 +138,25 @@ class DeltaLiteStore:
     def _register_view(self, layer: str, table: str, parquet_path: Path) -> None:
         con = self.connect()
         view = f"{layer}__{table}"
-        con.execute(f"CREATE OR REPLACE VIEW {view} AS SELECT * FROM read_parquet(?)", [str(parquet_path)])
+        # DuckDB rejects prepared params inside CREATE VIEW; escape the path literally.
+        path_sql = str(parquet_path).replace("'", "''")
+        con.execute(f"CREATE OR REPLACE VIEW {view} AS SELECT * FROM read_parquet('{path_sql}')")
+
+    def materialize_relation(self, name: str, rows: list[dict[str, Any]]) -> None:
+        """Create/replace a physical DuckDB table under an exact relation name.
+
+        Used for cross-workstream seams (e.g. WS-E ``gold_bi_today_tiles``) that
+        look up relations via ``SHOW TABLES`` on ``data/duckdb/data360.duckdb``.
+        """
+        con = self.connect()
+        if not rows:
+            con.execute(f"CREATE OR REPLACE TABLE {name} (placeholder VARCHAR)")
+            con.execute(f"DELETE FROM {name}")
+            return
+        arrow = pa.Table.from_pylist(rows)
+        con.register("_tmp_materialize", arrow)
+        con.execute(f"CREATE OR REPLACE TABLE {name} AS SELECT * FROM _tmp_materialize")
+        con.unregister("_tmp_materialize")
 
     def read_arrow(self, layer: str, table: str, version: int | None = None) -> pa.Table | None:
         meta = self._read_meta(layer, table)

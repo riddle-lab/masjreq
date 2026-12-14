@@ -5,6 +5,8 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
+import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 from pathlib import Path
@@ -18,6 +20,8 @@ from data360.lakehouse.store import DeltaLiteStore
 
 ProgressCb = Callable[[ProgressEvent], None]
 
+SUPPORTED_SUFFIXES = {".csv", ".json", ".xml", ".fw", ".txt"}
+
 
 def _utc_now() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -28,25 +32,97 @@ def _row_hash(payload: dict[str, Any]) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
 
 
+def _parse_fixed_width(path: Path) -> list[dict[str, Any]]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if len(lines) < 2:
+        return []
+    header = lines[0]
+    # Infer column cuts from runs of 2+ spaces in the header row.
+    spans: list[tuple[str, int, int]] = []
+    for match in re.finditer(r"\S+(?:\s\S+)*", header):
+        spans.append((match.group().strip().lower().replace(" ", "_"), match.start(), match.end()))
+    # Extend each span to the start of the next column for value rows.
+    cuts: list[tuple[str, int, int | None]] = []
+    for i, (name, start, _end) in enumerate(spans):
+        next_start = spans[i + 1][1] if i + 1 < len(spans) else None
+        cuts.append((name, start, next_start))
+    rows: list[dict[str, Any]] = []
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        row: dict[str, Any] = {}
+        for name, start, next_start in cuts:
+            raw = line[start:next_start].strip() if next_start else line[start:].strip()
+            row[name] = raw
+        rows.append(row)
+    return rows
+
+
+def _parse_xml_holdings(path: Path) -> list[dict[str, Any]]:
+    root = ET.parse(path).getroot()
+    rows: list[dict[str, Any]] = []
+    for instrument in root.findall(".//Instrument"):
+        row = {child.tag.lower(): (child.text or "").strip() for child in list(instrument)}
+        if row:
+            rows.append(row)
+    if rows:
+        return rows
+    # Generic fallback: each direct child element becomes a row of attributes + text fields.
+    for child in list(root):
+        row = {k: v for k, v in child.attrib.items()}
+        for sub in list(child):
+            row[sub.tag.lower()] = (sub.text or "").strip()
+        if row:
+            rows.append(row)
+    return rows
+
+
+def _parse_pipe_txt(path: Path) -> list[dict[str, Any]]:
+    lines = [ln for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    if not lines:
+        return []
+    headers = [h.strip().lower() for h in lines[0].split("|")]
+    rows: list[dict[str, Any]] = []
+    for line in lines[1:]:
+        parts = [p.strip() for p in line.split("|")]
+        row = {headers[i]: parts[i] if i < len(parts) else "" for i in range(len(headers))}
+        rows.append(row)
+    return rows
+
+
 def _read_source_file(path: Path) -> list[dict[str, Any]]:
-    if path.suffix.lower() == ".json":
+    suffix = path.suffix.lower()
+    if suffix == ".json":
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, list):
             return [dict(x) for x in data]
         if isinstance(data, dict):
-            return [data]
+            # Prefer first list-valued key (applications, valuations, holdings, …).
+            for key, value in data.items():
+                if isinstance(value, list) and value and isinstance(value[0], dict):
+                    return [{**dict(x), "_json_root": key} for x in value]
+            return [{k: v for k, v in data.items() if not isinstance(v, (list, dict))}]
         raise ValueError(f"Unsupported JSON root in {path}")
-    rows: list[dict[str, Any]] = []
-    with path.open(encoding="utf-8", newline="") as fh:
-        reader = csv.DictReader(fh)
-        for row in reader:
-            rows.append(dict(row))
-    return rows
+    if suffix == ".csv":
+        rows: list[dict[str, Any]] = []
+        with path.open(encoding="utf-8", newline="") as fh:
+            reader = csv.DictReader(fh)
+            for row in reader:
+                rows.append(dict(row))
+        return rows
+    if suffix == ".xml":
+        return _parse_xml_holdings(path)
+    if suffix == ".fw":
+        return _parse_fixed_width(path)
+    if suffix == ".txt":
+        return _parse_pipe_txt(path)
+    raise ValueError(f"Unsupported source type: {path}")
 
 
 def _table_name(system: str, filename: str) -> str:
     stem = Path(filename).stem.lower().replace("-", "_")
-    return f"{system}_{stem}"
+    system_key = system.lower().replace("-", "_")
+    return f"{system_key}__{stem}"
 
 
 def discover_sources(root: Path | None = None) -> list[tuple[str, Path]]:
@@ -58,7 +134,7 @@ def discover_sources(root: Path | None = None) -> list[tuple[str, Path]]:
         if not system_dir.is_dir() or system_dir.name.startswith("."):
             continue
         for path in sorted(system_dir.iterdir()):
-            if path.suffix.lower() in {".csv", ".json"} and path.is_file():
+            if path.is_file() and path.suffix.lower() in SUPPORTED_SUFFIXES:
                 found.append((system_dir.name, path))
     return found
 
@@ -70,8 +146,12 @@ def run_bronze(
     emit: ProgressCb | None = None,
     force_fixtures: bool = False,
 ) -> dict[str, Any]:
+    # Prefer Workstream A committed sources; only seed fallbacks if absent.
     ensure_source_fixtures(force=force_fixtures)
     sources = discover_sources()
+    if not sources:
+        raise RuntimeError("No source files found under data/sources/")
+
     rows_in = 0
     rows_out = 0
     tables = 0
@@ -97,7 +177,6 @@ def run_bronze(
         bronze_rows: list[dict[str, Any]] = []
         for idx, raw in enumerate(raw_rows):
             clean = {str(k): ("" if v is None else v) for k, v in raw.items()}
-            # JSON nulls already handled; stringify nested for parquet simplicity
             flat = {
                 k: (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in clean.items()
             }

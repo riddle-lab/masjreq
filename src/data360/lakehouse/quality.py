@@ -6,7 +6,6 @@ import json
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from pathlib import Path
 from typing import Any
 
 from data360.domain.ids import DEMO_AS_OF
@@ -59,7 +58,9 @@ def _uniqueness(field: str) -> Callable[[list[dict[str, Any]]], tuple[list, list
     return _run
 
 
-def _validity_in(field: str, allowed: set[str]) -> Callable[[list[dict[str, Any]]], tuple[list, list, str]]:
+def _validity_in(
+    field: str, allowed: set[str]
+) -> Callable[[list[dict[str, Any]]], tuple[list, list, str]]:
     def _run(rows: list[dict[str, Any]]) -> tuple[list, list, str]:
         good, bad = [], []
         for r in rows:
@@ -156,8 +157,10 @@ class QualityService:
     def __init__(self, store: DeltaLiteStore) -> None:
         self.store = store
         self._history_path = lake_root() / "quarantine" / "_dq_history.json"
+        self._results_path = lake_root() / "quarantine" / "_dq_last_results.json"
         self._last_results: list[DqRuleResult] = []
         self._last_quarantine: list[QuarantineRow] = []
+        self._load_last_results()
 
     def _load_history(self) -> list[dict[str, Any]]:
         if not self._history_path.exists():
@@ -169,6 +172,27 @@ class QualityService:
         hist.append(entry)
         self._history_path.parent.mkdir(parents=True, exist_ok=True)
         self._history_path.write_text(json.dumps(hist[-30:], indent=2), encoding="utf-8")
+
+    def _load_last_results(self) -> None:
+        if not self._results_path.exists():
+            return
+        raw = json.loads(self._results_path.read_text(encoding="utf-8"))
+        self._last_results = [DqRuleResult.model_validate(r) for r in raw.get("rules", [])]
+        self._last_quarantine = [QuarantineRow.model_validate(r) for r in raw.get("quarantine", [])]
+
+    def _save_last_results(self) -> None:
+        self._results_path.parent.mkdir(parents=True, exist_ok=True)
+        self._results_path.write_text(
+            json.dumps(
+                {
+                    "rules": [r.model_dump() for r in self._last_results],
+                    "quarantine": [q.model_dump() for q in self._last_quarantine],
+                },
+                indent=2,
+                default=str,
+            ),
+            encoding="utf-8",
+        )
 
     def evaluate_silver(self, run_id: str) -> tuple[list[DqRuleResult], list[QuarantineRow], float]:
         results: list[DqRuleResult] = []
@@ -233,6 +257,7 @@ class QualityService:
         overall = round(sum(r.score for r in results) / len(results), 4) if results else 1.0
         self._last_results = results
         self._last_quarantine = quarantine
+        self._save_last_results()
         self._save_history(
             {
                 "as_of": DEMO_AS_OF,
