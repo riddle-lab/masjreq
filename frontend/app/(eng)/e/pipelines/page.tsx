@@ -1,11 +1,5 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { PipelineConsole } from "@/components/eng/pipeline-console";
 
 export default function Page() {
-  return (
-    <PlaceholderPage
-      title="Pipelines"
-      description="Pipeline design and run progress."
-      workstream="b"
-    />
-  );
+  return <PipelineConsole />;
 }

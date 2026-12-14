@@ -1,11 +1,5 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { CatalogExplorer } from "@/components/eng/catalog-explorer";
 
 export default function Page() {
-  return (
-    <PlaceholderPage
-      title="Data product catalog"
-      description="Certified Gold data products for treasury contexts."
-      workstream="b"
-    />
-  );
+  return <CatalogExplorer />;
 }

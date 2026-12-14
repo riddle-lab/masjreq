@@ -40,7 +40,9 @@ def test_health_and_stub_routers() -> None:
     client = TestClient(create_app())
     assert client.get("/api/v1/health").status_code == 200
     assert client.get("/api/v1/auth/demo-personas").json()["personas"]
-    assert client.get("/api/v1/lakehouse/status").json()["status"] == "stub"
+    lake = client.get("/api/v1/lakehouse/status").json()
+    assert lake["workstream"] == "lakehouse"
+    assert lake["status"] in {"ready", "stub"}
     assert client.get("/api/v1/knowledge/status").json()["workstream"] == "knowledge"
     assert client.get("/api/v1/contexts/status").json()["workstream"] == "contexts"
     assert client.get("/api/v1/chat/status").json()["workstream"] == "chat"

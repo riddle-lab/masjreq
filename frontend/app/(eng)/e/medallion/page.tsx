@@ -1,11 +1,5 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { MedallionExplorer } from "@/components/eng/medallion-explorer";
 
 export default function Page() {
-  return (
-    <PlaceholderPage
-      title="Medallion"
-      description="Bronze → Silver → Gold lake browser."
-      workstream="b"
-    />
-  );
+  return <MedallionExplorer />;
 }
