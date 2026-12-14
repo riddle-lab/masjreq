@@ -1,0 +1,113 @@
+id: KP-CPTY-EXPOSURE-MTM-PFE
+name: Exposure methodology — MTM and PFE
+domain: risk
+status: approved
+version: 1.0.0
+owner: Market Risk Methodology
+business_summary: Define how current MTM and potential future exposure are calculated
+  for limit utilization.
+business_unit: Risk
+confidence_overall: high
+sub_domain: methodology
+category: ''
+taxonomy: []
+description: ''
+keywords:
+- MTM
+- PFE
+- exposure
+- methodology
+synonyms:
+- potential future exposure
+entities: []
+derived_terms: []
+decisions_supported:
+- use_official_mtm
+- flag_provisional
+rules:
+- id: R1
+  name: Official EOD curves
+  business_rule: Mark-to-market uses official EOD mid curves; provisional MTM cannot
+    support binding limit decisions.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies: []
+  sequence: 1
+  if_rule_fails:
+    decision: flag_provisional
+    reason: Late or provisional MTM
+  source: null
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Methodology policy
+    factors: []
+thresholds_and_limits:
+- name: pfe_factor_fx_swap
+  value: '0.10'
+  unit: ratio
+  description: ''
+  applies_to: ''
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+exceptions: []
+decision_flow:
+  source: extracted
+  steps:
+  - select_curves
+  - compute_mtm
+  - apply_pfe_factor
+  nodes: []
+final_decision_logic:
+  decision_order: []
+  possible_decisions: []
+required_data_inputs: []
+source:
+  document_id: DOC-EXPOSURE_METHODOLOGY_MTM_PFE
+  document_name: exposure_methodology_mtm_pfe
+  document_version: '1'
+  section: ''
+  page: null
+  snippet: ''
+  location: ''
+source_sections: []
+governance:
+  owner: Market Risk Methodology
+  owning_function: ''
+  steward: ''
+  business_unit: Risk
+  status: approved
+  version: 1.0.0
+  created_at: ''
+  created_by: ''
+  last_changed_at: ''
+  last_changed_by: ''
+  last_reviewed_at: ''
+  last_reviewed_by: ''
+  approved_at: '2026-12-14T00:00:00Z'
+  approved_by: governance_lead
+  effective_from: '2026-01-01'
+  expiry_date: '2027-01-01'
+  review_cadence: 12_months
+  authoritative: true
+  shared_with_bus: []
+  requires_supervisor: false
+confidence:
+  level: high
+  score: 0.9
+  rationale: Seed
+  factors: []
+audit_trail: []
+config_version: 1.0.0
+extractor: seed
+source_fingerprint: ''
+use_cases:
+- UC-CPTY-LIMIT

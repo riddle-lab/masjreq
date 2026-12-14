@@ -1,0 +1,285 @@
+id: KP-CPTY-LIMIT-HEADROOM
+name: Counterparty limit headroom
+domain: treasury
+status: approved
+version: 1.0.0
+owner: Treasury Risk
+business_summary: Decide approve / refer / block for a proposed treasury trade using
+  limit utilization after netting eligible CSA collateral. Available Headroom = Limit
+  − Net Exposure.
+business_unit: Treasury
+confidence_overall: high
+sub_domain: limits
+category: limits
+taxonomy:
+- treasury
+- limits
+description: Enterprise counterparty limit decisioning for pre-deal checks.
+keywords:
+- limit
+- headroom
+- exposure
+- utilization
+- counterparty
+synonyms:
+- available headroom
+- unused capacity
+- credit line
+entities:
+- entity: Counterparty
+  attributes:
+  - legal_name
+  - golden_id
+  - rating
+  definition: ''
+- entity: Limit
+  attributes:
+  - product
+  - tenor
+  - limit_aed
+  definition: ''
+- entity: Exposure
+  attributes:
+  - mtm_aed
+  - pfe_aed
+  - net_exposure
+  definition: ''
+derived_terms:
+- term: Available Headroom
+  definition: Remaining capacity under the limit after net exposure.
+  business_formula: limit_aed - (mtm_aed + pfe_aed - collateral_aed)
+  uses:
+  - limit_aed
+  - mtm_aed
+  - pfe_aed
+  - collateral_aed
+- term: Limit Utilization %
+  definition: Net exposure as a share of the limit.
+  business_formula: net_exposure / limit_aed
+  uses:
+  - net_exposure
+  - limit_aed
+- term: Net Exposure
+  definition: MTM + PFE − eligible collateral held.
+  business_formula: mtm_aed + pfe_aed - collateral_aed
+  uses:
+  - mtm_aed
+  - pfe_aed
+  - collateral_aed
+decisions_supported:
+- approve
+- refer
+- block
+rules:
+- id: R1
+  name: Utilization below amber threshold
+  business_rule: If limit utilization is below 80%, the proposed trade may be approved.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies: []
+  sequence: 1
+  if_rule_fails:
+    decision: approve
+    reason: Utilization within policy band
+  source:
+    document_id: DOC-COUNTERPARTY_LIMIT_FRAMEWORK_V2
+    document_name: counterparty_limit_framework_v2
+    document_version: '2'
+    section: ''
+    page: 1
+    snippet: utilization < 80% → Approve
+    location: p.1
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Enterprise v2 decision matrix
+    factors: []
+- id: R2
+  name: Utilization in refer band
+  business_rule: If limit utilization is between 80% and 100%, refer to a credit officer
+    before booking.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies:
+  - R1
+  sequence: 2
+  if_rule_fails:
+    decision: refer
+    reason: Utilization requires supervisory review
+  source:
+    document_id: DOC-COUNTERPARTY_LIMIT_FRAMEWORK_V2
+    document_name: counterparty_limit_framework_v2
+    document_version: '1'
+    section: ''
+    page: 1
+    snippet: 80%–100% → Refer
+    location: p.1
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Enterprise v2 decision matrix
+    factors: []
+- id: R3
+  name: Utilization breach
+  business_rule: If limit utilization exceeds 100% and no approved temporary excess
+    exists, block the trade.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies:
+  - R2
+  sequence: 3
+  if_rule_fails:
+    decision: block
+    reason: Limit breach without exception
+  source:
+    document_id: DOC-COUNTERPARTY_LIMIT_FRAMEWORK_V2
+    document_name: counterparty_limit_framework_v2
+    document_version: '1'
+    section: ''
+    page: 1
+    snippet: '>100% → Block unless an approved temporary excess exception exists'
+    location: p.1
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Enterprise v2 decision matrix
+    factors: []
+thresholds_and_limits:
+- name: utilization_amber
+  value: '0.80'
+  unit: ratio
+  description: Refer band starts at 80% utilization (enterprise v2)
+  applies_to: ''
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Explicit in POL-CPTY-LIMIT-2026-v2
+    factors: []
+  source: null
+- name: utilization_hard
+  value: '1.00'
+  unit: ratio
+  description: Hard block above 100% without exception
+  applies_to: ''
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Explicit in enterprise decision matrix
+    factors: []
+  source: null
+exceptions:
+- name: Temporary excess
+  if_exception_applies: An approved temporary excess exception is in force for the
+    counterparty and tenor.
+  if_exception_fails: If the exception has expired or is not approved, apply hard
+    block.
+  decision: refer
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Named in enterprise decision matrix
+    factors: []
+  source: null
+decision_flow:
+  source: approved
+  steps:
+  - compute_exposure
+  - apply_collateral
+  - compare_limit
+  - decide
+  nodes:
+  - id: S1
+    label: Compute Exposure
+    description: ''
+    next_steps:
+    - S2
+  - id: S2
+    label: Apply Collateral
+    description: ''
+    next_steps:
+    - S3
+  - id: S3
+    label: Compare Limit
+    description: ''
+    next_steps:
+    - S4
+  - id: S4
+    label: Decide
+    description: ''
+    next_steps: []
+final_decision_logic:
+  decision_order:
+  - approve
+  - refer
+  - block
+  possible_decisions:
+  - approve
+  - refer
+  - block
+required_data_inputs:
+- limit_aed
+- mtm_aed
+- pfe_aed
+- collateral_aed
+source:
+  document_id: DOC-COUNTERPARTY_LIMIT_FRAMEWORK_V2
+  document_name: counterparty_limit_framework_v2
+  document_version: '2'
+  section: Decision matrix
+  page: 1
+  snippet: utilization < 80% → Approve; 80%–100% → Refer; >100% → Block
+  location: p.1
+source_sections: []
+governance:
+  owner: Treasury Risk
+  owning_function: Treasury Risk
+  steward: Treasury Risk
+  business_unit: Treasury
+  status: approved
+  version: 1.0.0
+  created_at: '2026-12-01T00:00:00Z'
+  created_by: seed
+  last_changed_at: '2026-12-14T00:00:00Z'
+  last_changed_by: seed
+  last_reviewed_at: '2026-12-14T00:00:00Z'
+  last_reviewed_by: governance_lead
+  approved_at: '2026-12-14T00:00:00Z'
+  approved_by: governance_lead
+  effective_from: '2026-06-01'
+  expiry_date: '2027-06-01'
+  review_cadence: 12_months
+  authoritative: true
+  shared_with_bus:
+  - Risk
+  requires_supervisor: false
+confidence:
+  level: high
+  score: 0.9
+  rationale: Seeded from authoritative enterprise v2 policy; human-approved.
+  factors: []
+audit_trail:
+- ts: '2026-12-14T00:00:00Z'
+  actor: governance_lead
+  action: approve
+  detail: Seeded approved KP for demo
+  before: null
+  after: null
+  change_reason: demo_seed
+  comment: ''
+config_version: 1.0.0
+extractor: seed
+source_fingerprint: seed-cpty-v2
+use_cases:
+- UC-CPTY-LIMIT

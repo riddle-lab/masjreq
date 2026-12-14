@@ -12,6 +12,7 @@ dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "pyyaml>=6.0.2",
+    "python-multipart>=0.0.32",
 ]
 
 [dependency-groups]
@@ -35,6 +36,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/data360"]
 
+# Seed KP YAML (+ version archives) must ship with the package (Workstream C).
+[tool.hatch.build.targets.wheel.force-include]
+"src/data360/knowledge/seed" = "data360/knowledge/seed"
+
 [tool.uv]
 package = true
 
@@ -44,6 +49,22 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Policy prose fixtures intentionally use long lines and mixed punctuation.
+"src/data360/simdata/documents.py" = ["E501", "RUF001"]
+"src/data360/simdata/doc_formats.py" = ["E501"]
+# KP seed/extractor prose mirrors policy language (en-dashes, long rule text).
+"src/data360/knowledge/extractor/heuristic.py" = ["E501"]
+"src/data360/knowledge/seed_builder.py" = ["E501", "RUF001"]
+"src/data360/knowledge/config.py" = ["E501"]
+"src/data360/knowledge/access.py" = ["E501"]
+"src/data360/knowledge/review.py" = ["E501"]
+"src/data360/knowledge/service.py" = ["E501"]
+"src/data360/knowledge/versioning.py" = ["E501"]
+"tests/unit/knowledge/*.py" = ["E501"]
+# FastAPI UploadFile idiom.
+"src/data360/api/routers/knowledge.py" = ["B008"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,242 @@
+id: KP-CREDIT-DECISION
+name: Credit decision — personal loan
+domain: credit
+status: approved
+version: 1.0.0
+owner: Credit Risk
+business_summary: Underwrite personal loan applications using bureau score, DTI and
+  fraud screens.
+business_unit: Credit
+confidence_overall: high
+sub_domain: underwriting
+category: ''
+taxonomy: []
+description: ''
+keywords:
+- credit
+- personal loan
+- DTI
+- bureau score
+- underwriting
+synonyms:
+- loan decision
+- credit underwriting
+entities:
+- entity: Applicant
+  attributes:
+  - customer_id
+  - income
+  - employment
+  definition: ''
+- entity: Application
+  attributes:
+  - product
+  - amount_aed
+  - tenor
+  definition: ''
+- entity: CreditProfile
+  attributes:
+  - bureau_score
+  - internal_score
+  - dti
+  definition: ''
+derived_terms:
+- term: Debt-to-Income (DTI)
+  definition: ''
+  business_formula: total_debt_service / monthly_income
+  uses:
+  - total_debt_service
+  - monthly_income
+decisions_supported:
+- approve
+- refer
+- decline
+rules:
+- id: R1
+  name: Minimum bureau score
+  business_rule: Decline if bureau score is below the product minimum threshold (650).
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies: []
+  sequence: 1
+  if_rule_fails:
+    decision: decline
+    reason: Bureau score below policy minimum
+  source: null
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Product policy threshold
+    factors: []
+- id: R2
+  name: Debt-to-income gate
+  business_rule: If DTI exceeds 45%, refer for manual underwriting; if DTI exceeds
+    55%, decline.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies:
+  - R1
+  sequence: 2
+  if_rule_fails:
+    decision: refer
+    reason: DTI outside auto-approve band
+  source: null
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Conflicts with outdated 50% flyer — enterprise policy prevails
+    factors: []
+- id: R3
+  name: Fraud signal
+  business_rule: If an active fraud signal is present, route to manual review and
+    do not auto-approve.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies:
+  - R2
+  sequence: 3
+  if_rule_fails:
+    decision: refer
+    reason: Fraud signal requires manual review
+  source: null
+  confidence:
+    level: high
+    score: 0.9
+    rationale: Cross-referenced fraud rules
+    factors: []
+thresholds_and_limits:
+- name: bureau_score_min
+  value: '650'
+  unit: score
+  description: ''
+  applies_to: ''
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+- name: dti_refer
+  value: '0.45'
+  unit: ratio
+  description: ''
+  applies_to: ''
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+- name: dti_decline
+  value: '0.55'
+  unit: ratio
+  description: ''
+  applies_to: ''
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+exceptions:
+- name: Manual review override
+  if_exception_applies: Credit officer documents compensating factors and obtains
+    dual approval.
+  if_exception_fails: Without dual approval the decline/refer decision stands.
+  decision: approve
+  confidence:
+    level: medium
+    score: 0.5
+    rationale: ''
+    factors: []
+  source: null
+decision_flow:
+  source: extracted
+  steps:
+  - score_applicant
+  - compute_dti
+  - check_fraud
+  - decide
+  nodes:
+  - id: S1
+    label: Score Applicant
+    description: ''
+    next_steps:
+    - S2
+  - id: S2
+    label: Compute DTI
+    description: ''
+    next_steps:
+    - S3
+  - id: S3
+    label: Check Fraud
+    description: ''
+    next_steps:
+    - S4
+  - id: S4
+    label: Decide
+    description: ''
+    next_steps: []
+final_decision_logic:
+  decision_order:
+  - approve
+  - refer
+  - decline
+  possible_decisions:
+  - approve
+  - refer
+  - decline
+required_data_inputs: []
+source:
+  document_id: DOC-CREDIT_DECISION_POLICY
+  document_name: credit_decision_policy
+  document_version: '1'
+  section: ''
+  page: 1
+  snippet: ''
+  location: p.1
+source_sections: []
+governance:
+  owner: Credit Risk
+  owning_function: ''
+  steward: ''
+  business_unit: Credit
+  status: approved
+  version: 1.0.0
+  created_at: ''
+  created_by: ''
+  last_changed_at: ''
+  last_changed_by: ''
+  last_reviewed_at: ''
+  last_reviewed_by: ''
+  approved_at: '2026-12-14T00:00:00Z'
+  approved_by: governance_lead
+  effective_from: '2026-04-01'
+  expiry_date: '2027-04-01'
+  review_cadence: 12_months
+  authoritative: true
+  shared_with_bus: []
+  requires_supervisor: false
+confidence:
+  level: high
+  score: 0.9
+  rationale: Seeded approved credit decision KP
+  factors: []
+audit_trail: []
+config_version: 1.0.0
+extractor: seed
+source_fingerprint: seed-credit
+use_cases:
+- UC-CREDIT-DECISION
