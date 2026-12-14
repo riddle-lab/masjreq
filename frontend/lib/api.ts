@@ -51,12 +51,28 @@ export async function apiPostJson<T>(
   path: string,
   body: unknown,
 ): Promise<PostResult<T>> {
+  return apiSendJson<T>("POST", path, body);
+}
+
+/** Additive helper for Workstream D context draft updates. */
+export async function apiPatchJson<T>(
+  path: string,
+  body: unknown,
+): Promise<PostResult<T>> {
+  return apiSendJson<T>("PATCH", path, body);
+}
+
+async function apiSendJson<T>(
+  method: "POST" | "PATCH" | "PUT",
+  path: string,
+  body: unknown,
+): Promise<PostResult<T>> {
   let res: Response;
   try {
     res = await fetchWithTimeout(
       `${API_BASE}${path}`,
       {
-        method: "POST",
+        method,
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(body),
         cache: "no-store",
