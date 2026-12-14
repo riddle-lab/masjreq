@@ -153,7 +153,16 @@ export default function ConnectorsPage() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium">{c.name}</span>
-                    <Badge variant="outline">{c.simulated ? "SIMULATED" : c.status}</Badge>
+                    <Badge
+                      variant="outline"
+                      className={
+                        selectedId === c.id
+                          ? "border-white/40 text-white dark:border-zinc-900/40 dark:text-zinc-900"
+                          : undefined
+                      }
+                    >
+                      {c.simulated ? "SIMULATED" : c.status}
+                    </Badge>
                   </div>
                   <div className="mt-1 text-[11px] opacity-70">
                     {c.category} · {c.health}

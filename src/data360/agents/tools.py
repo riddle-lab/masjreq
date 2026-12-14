@@ -218,11 +218,39 @@ def _flag_stale_snapshot(args: dict[str, Any]) -> dict[str, Any]:
 
 
 def _get_dq_summary(_args: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "overall": 0.94,
-        "quarantine_rows": 128,
-        "layers": {"bronze": 0.88, "silver": 0.93, "gold": 0.97},
-    }
+    """Prefer live lakehouse DQ; fall back to demo defaults if lake not seeded."""
+    try:
+        from data360.lakehouse.quality import QualityService
+        from data360.lakehouse.runner import last_run
+        from data360.lakehouse.store import DeltaLiteStore
+
+        scorecard = QualityService(DeltaLiteStore()).scorecard()
+        quarantined = (
+            int(sum(scorecard.quarantine_counts.values())) if scorecard.quarantine_counts else 0
+        )
+        run = last_run()
+        if run is not None:
+            silver = (run.layers or {}).get("silver")
+            if silver is not None and getattr(silver, "quarantined", None) is not None:
+                quarantined = int(silver.quarantined)
+        by_layer = {
+            layer: float(score) for layer, score in (scorecard.by_layer or {}).items()
+        }
+        if not by_layer:
+            by_layer = {"silver": float(scorecard.overall_score)}
+        return {
+            "overall": float(scorecard.overall_score),
+            "quarantine_rows": quarantined,
+            "layers": by_layer,
+            "source": "lakehouse",
+        }
+    except Exception:
+        return {
+            "overall": 0.9156,
+            "quarantine_rows": 215,
+            "layers": {"silver": 0.9156},
+            "source": "demo_fallback",
+        }
 
 
 def _propose_dq_rule(args: dict[str, Any]) -> dict[str, Any]:

@@ -95,6 +95,73 @@ def test_membership_not_authorization(tmp_path: Path) -> None:
 
 
 @pytest.mark.unit
+def test_chat_policy_band_question(client: TestClient) -> None:
+    res = client.post(
+        "/api/v1/chat/ask",
+        json={
+            "question": (
+                "What utilization band requires a Refer decision "
+                "under counterparty limit policy?"
+            ),
+            "persona": "treasury_manager",
+        },
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["status"] == "ok"
+    assert "80" in body["summary"]
+    assert "Refer" in body["summary"] or "refer" in body["summary"].lower()
+    assert body["evidence"]
+    assert body["audit_id"]
+    assert body["lineage_run_id"]
+    assert any(e["kind"] == "rule" for e in body["evidence"])
+
+
+@pytest.mark.unit
+def test_chat_ops_quarantine_question(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from data360.lakehouse import runner as runner_mod
+    from data360.lakehouse.models import LayerStats, PipelineRun
+
+    monkeypatch.setattr(
+        runner_mod,
+        "last_run",
+        lambda: PipelineRun(
+            run_id="audit-run",
+            target="all",
+            status="succeeded",
+            started_at="2026-12-14T00:00:00Z",
+            finished_at="2026-12-14T00:00:01Z",
+            layers={
+                "silver": LayerStats(
+                    status="succeeded",
+                    quarantined=215,
+                    dq_score=0.9156,
+                    message="audit stub",
+                )
+            },
+        ),
+    )
+    res = client.post(
+        "/api/v1/chat/ask",
+        json={
+            "question": "How many rows were quarantined in the last silver DQ run?",
+            "persona": "data_engineer",
+        },
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["status"] == "ok"
+    assert "215" in body["summary"]
+    assert body["evidence"]
+    assert body["audit_id"]
+    assert body["bi"]
+    quarantine_metric = next(m for m in body["metrics"] if m["id"] == "quarantine_rows")
+    assert quarantine_metric["value"] == "215"
+
+
+@pytest.mark.unit
 def test_orchestrator_followup_template(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DATA360_DATA_ROOT", str(tmp_path))
     from data360.config.settings import get_settings
