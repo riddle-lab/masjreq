@@ -1,0 +1,12 @@
+DXB FX Desk Limit Note
+======================
+
+DXB FX Desk Operating Note — Limit Checks (informal)
+
+Owner: FX Desk Head (Omar R.) | Last updated: 2025-11-02 | Not a Board policy
+
+For speed, dealers may treat utilization under 85% as clear-to-trade without referral. Above 85% ping the credit officer chat channel.
+
+Uses the phrase 'spare limit' interchangeably with headroom.
+
+This note CONFLICTS with enterprise Counterparty Limit Framework v2 (80% refer). Conflict is intentional for KP extraction / conflict-handling demos.

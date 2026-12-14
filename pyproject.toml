@@ -12,6 +12,8 @@ dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "pyyaml>=6.0.2",
+    "duckdb>=2.0.1",
+    "pyarrow>=25.0.1",
 ]
 
 [dependency-groups]
@@ -44,6 +46,11 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Policy prose fixtures intentionally use long lines and mixed punctuation.
+"src/data360/simdata/documents.py" = ["E501", "RUF001"]
+"src/data360/simdata/doc_formats.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

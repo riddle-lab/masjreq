@@ -1,0 +1,6 @@
+Internal Memo — Reg to Policy Mapping
+=====================================
+
+Maps POL-LIQ-2026-01 and CFP-2026-01 to regulatory liquidity expectations.
+
+Also incorrectly lists Market Risk as owner of POL-CPTY-LIMIT-2026-v2 (ownership overlap / error for conflict demo).

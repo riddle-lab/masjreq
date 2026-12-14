@@ -1,4 +1,4 @@
-.PHONY: help setup lint format test demo demo-api demo-ui seed core-up core-down frontend-check
+.PHONY: help setup lint format test demo demo-api demo-ui seed simdata simdata-full core-up core-down frontend-check
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-14s %s\n", $$1, $$2}'
@@ -18,6 +18,12 @@ test: ## Run pytest
 
 seed: ## Write demo seed marker (workstreams extend this)
 	uv run python -m data360.demo
+
+simdata: ## Generate smoke simdata fixtures into ./data (WS-A)
+	uv run python -m data360.simdata --profile smoke
+
+simdata-full: ## Generate full demo-scale simdata into ./data (WS-A)
+	uv run python -m data360.simdata --profile full
 
 core-up: ## Start PostgreSQL (optional metadata store)
 	docker compose --profile core up -d
