@@ -1,4 +1,4 @@
-"""Idempotent demo seed (foundation: writes marker only)."""
+"""Idempotent demo seed (foundation marker + workstream hooks)."""
 
 from pathlib import Path
 
@@ -11,6 +11,19 @@ def seed() -> Path:
     root.mkdir(parents=True, exist_ok=True)
     marker = root / ".demo_seeded"
     marker.write_text(f"seed={settings.demo_seed}\nas_of={settings.demo_as_of}\n")
+
+    # Workstream D: ensure context graph + four published demo contexts exist.
+    try:
+        from data360.contexts.store import get_context_store
+
+        store = get_context_store()
+        marker.write_text(
+            marker.read_text()
+            + f"contexts={len(store.list_contexts())}\n"
+        )
+    except Exception as exc:
+        marker.write_text(marker.read_text() + f"contexts_error={exc}\n")
+
     return marker
 
 

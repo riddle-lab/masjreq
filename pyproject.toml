@@ -55,6 +55,11 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 # Policy prose fixtures intentionally use long lines and mixed punctuation.
 "src/data360/simdata/documents.py" = ["E501", "RUF001"]
 "src/data360/simdata/doc_formats.py" = ["E501"]
+# Seed/fixture narrative strings intentionally exceed line length.
+"src/data360/contexts/fixtures.py" = ["E501"]
+"src/data360/contexts/gold_fixtures.py" = ["E501"]
+"src/data360/contexts/seed_contexts.py" = ["E501"]
+"src/data360/contexts/runtime/evaluators.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
