@@ -1,4 +1,4 @@
-.PHONY: help setup lint format test demo demo-api demo-ui seed simdata simdata-full core-up core-down frontend-check
+.PHONY: help setup lint format test demo demo-api demo-ui seed lakehouse simdata simdata-full core-up core-down frontend-check
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-14s %s\n", $$1, $$2}'
@@ -16,8 +16,11 @@ format: ## Format with Ruff
 test: ## Run pytest
 	uv run pytest
 
-seed: ## Write demo seed marker (workstreams extend this)
+seed: ## Full demo seed: sources → lakehouse → KP → contexts
 	uv run python -m data360.demo
+
+lakehouse: ## Run Bronze → Silver → Gold medallion pipeline
+	uv run python -m data360.lakehouse run-all
 
 simdata: ## Generate smoke simdata fixtures into ./data (WS-A)
 	uv run python -m data360.simdata --profile smoke
@@ -37,15 +40,14 @@ demo-api: ## Run FastAPI on :8000
 demo-ui: ## Run Next.js console on :3000
 	cd frontend && npm run dev
 
-demo: ## One-command demo: setup, seed, print run instructions / start API
+demo: ## One-command demo: seed + start API + UI
 	@test -f .env || cp .env.example .env
 	uv sync --group dev
 	uv run python -m data360.demo
 	@echo ""
-	@echo "Data360 demo foundation ready."
-	@echo "  API:  make demo-api    → http://127.0.0.1:8000/docs"
-	@echo "  UI:   make demo-ui     → http://127.0.0.1:3000"
-	@echo "  Or:   ./scripts/demo_up.sh  (API + UI together)"
+	@echo "Data360 demo seeded (sources → lakehouse → KP → contexts)."
+	@echo "  API:  http://127.0.0.1:8000/docs"
+	@echo "  UI:   http://127.0.0.1:3000"
 	@echo ""
 	./scripts/demo_up.sh
 

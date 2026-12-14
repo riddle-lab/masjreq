@@ -75,6 +75,7 @@ def catalog() -> list[DataProduct]:
                 ("trade_id", "Trade identifier", "string"),
                 ("mtm_aed", "Mark-to-market AED", "decimal"),
                 ("pfe_aed", "Potential future exposure AED", "decimal"),
+                ("pfe_factor", "PFE Factor", "decimal"),
                 ("notional_aed", "Notional AED", "decimal"),
             ),
         ),

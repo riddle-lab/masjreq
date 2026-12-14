@@ -3,6 +3,7 @@
 import { useApiData } from "@/lib/use-api";
 import { PageHeader, SectionTitle } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
+import { ConnectorBadges } from "@/components/eng/connector-badges";
 
 type DqRuleResult = {
   rule_id: string;
@@ -172,23 +173,8 @@ export function GovernanceQuality() {
       </section>
 
       <section className="mt-8">
-        <SectionTitle>Enterprise connector badges (Workstream F slots)</SectionTitle>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {(quality.data?.connector_slots || []).map((slot) => (
-            <div
-              key={slot.id}
-              className="rounded-xl border border-dashed border-foreground/20 bg-muted/20 p-4"
-            >
-              <div className="text-[13px] font-medium">{slot.label}</div>
-              <div className="mt-1 text-[11px] text-muted-foreground">
-                Simulated slot · awaiting {slot.owner}
-              </div>
-              <Badge variant="outline" className="mt-3">
-                {slot.status}
-              </Badge>
-            </div>
-          ))}
-        </div>
+        <SectionTitle>Enterprise connectors (live badges)</SectionTitle>
+        <ConnectorBadges />
       </section>
     </div>
   );

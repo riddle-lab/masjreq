@@ -46,7 +46,9 @@ def validate_context(ctx: Context) -> ValidationResult:
         if not kp:
             continue
         for rule in kp.rules:
-            for term in rule.get("uses") or []:
+            # Support both Pydantic KnowledgeRule and legacy dict fixtures.
+            uses = rule.uses if hasattr(rule, "uses") else (rule.get("uses") or [])
+            for term in uses or []:
                 required_terms.add(term)
 
     bound_terms = {b.term for b in ctx.bindings}

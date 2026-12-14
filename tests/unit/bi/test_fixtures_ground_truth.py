@@ -108,4 +108,5 @@ def test_bi_api_serves_aligned_today() -> None:
 
     status = client.get("/api/v1/bi/status").json()
     assert status["ready"] is True
-    assert status["data_source"] == "fixture"
+    # Prefer DuckDB gold when WS-B has run; fixtures otherwise.
+    assert status["data_source"] in {"fixture", "duckdb-gold"}

@@ -57,7 +57,7 @@ _KP_FIXTURES: dict[str, KnowledgeProduct] = {
         ],
         exceptions=[
             {
-                "id": "EX-TEMP-EXCESS",
+                "name": "EX-TEMP-EXCESS",
                 "if_exception_applies": "Approved temporary excess is on file for the counterparty",
                 "if_exception_fails": "Block or escalate",
             }
@@ -65,7 +65,7 @@ _KP_FIXTURES: dict[str, KnowledgeProduct] = {
         owner="Treasury Risk",
         status="published",
         version="1.0.0",
-        confidence={"overall": "high", "rationale": "Seeded from Mashreq-style limit policy"},
+        confidence={"level": "high", "rationale": "Seeded from Mashreq-style limit policy"},
     ),
     "KP-CPTY-EXPOSURE-MTM-PFE": KnowledgeProduct(
         id="KP-CPTY-EXPOSURE-MTM-PFE",
@@ -90,7 +90,7 @@ _KP_FIXTURES: dict[str, KnowledgeProduct] = {
         owner="Market Risk",
         status="published",
         version="1.0.0",
-        confidence={"overall": "high", "rationale": "Standard CSA netting"},
+        confidence={"level": "high", "rationale": "Standard CSA netting"},
     ),
     "KP-CPTY-COLLATERAL-CSA": KnowledgeProduct(
         id="KP-CPTY-COLLATERAL-CSA",
@@ -610,13 +610,69 @@ DP_SYNONYMS: dict[str, list[str]] = {
 }
 
 
+def _live_kps() -> dict[str, KnowledgeProduct] | None:
+    """Prefer WS-C packaged/materialized KPs when available."""
+    try:
+        from data360.knowledge import store as kp_store
+
+        items = kp_store.list_kps()
+        if not items:
+            return None
+        return {k.id: k for k in items}
+    except Exception:
+        return None
+
+
+def _live_dps() -> dict[str, DataProduct] | None:
+    """Prefer WS-B DP registry when available."""
+    try:
+        from data360.lakehouse.registry import catalog
+
+        items = catalog()
+        if not items:
+            return None
+        return {d.id: d for d in items}
+    except Exception:
+        return None
+
+
+def _kp_catalog() -> dict[str, KnowledgeProduct]:
+    live = _live_kps()
+    if not live:
+        return _KP_FIXTURES
+    # Merge: live overrides fixtures; fixtures fill gaps (e.g. KP stubs not seeded).
+    merged = dict(_KP_FIXTURES)
+    merged.update(live)
+    return merged
+
+
+def _merge_dp(fixture: DataProduct, live: DataProduct) -> DataProduct:
+    """Prefer live metadata; union attributes so context bindings stay valid."""
+    by_name = {a.name: a for a in fixture.attributes}
+    by_name.update({a.name: a for a in live.attributes})
+    return live.model_copy(update={"attributes": list(by_name.values())})
+
+
+def _dp_catalog() -> dict[str, DataProduct]:
+    live = _live_dps()
+    if not live:
+        return _DP_FIXTURES
+    merged = dict(_DP_FIXTURES)
+    for dp_id, live_dp in live.items():
+        if dp_id in merged:
+            merged[dp_id] = _merge_dp(merged[dp_id], live_dp)
+        else:
+            merged[dp_id] = live_dp
+    return merged
+
+
 def list_kps(
     *,
     domain: str | None = None,
     status: str | None = None,
     q: str | None = None,
 ) -> list[KnowledgeProduct]:
-    items = [deepcopy(k) for k in _KP_FIXTURES.values()]
+    items = [deepcopy(k) for k in _kp_catalog().values()]
     if domain:
         items = [k for k in items if k.domain == domain]
     if status:
@@ -634,12 +690,12 @@ def list_kps(
 
 
 def get_kp(kp_id: str) -> KnowledgeProduct | None:
-    kp = _KP_FIXTURES.get(kp_id)
+    kp = _kp_catalog().get(kp_id)
     return deepcopy(kp) if kp else None
 
 
 def list_dps(*, domain: str | None = None, q: str | None = None) -> list[DataProduct]:
-    items = [deepcopy(d) for d in _DP_FIXTURES.values()]
+    items = [deepcopy(d) for d in _dp_catalog().values()]
     if domain:
         items = [d for d in items if d.domain == domain]
     if q:
@@ -655,14 +711,14 @@ def list_dps(*, domain: str | None = None, q: str | None = None) -> list[DataPro
 
 
 def get_dp(dp_id: str) -> DataProduct | None:
-    dp = _DP_FIXTURES.get(dp_id)
+    dp = _dp_catalog().get(dp_id)
     return deepcopy(dp) if dp else None
 
 
 def attribute_index() -> dict[str, dict[str, Any]]:
     """Map business_term lower -> {dp_id, attribute, data_type}."""
     index: dict[str, dict[str, Any]] = {}
-    for dp in _DP_FIXTURES.values():
+    for dp in _dp_catalog().values():
         for attr in dp.attributes:
             key = attr.business_term.lower()
             index[key] = {

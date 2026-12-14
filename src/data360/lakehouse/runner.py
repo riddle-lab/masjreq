@@ -151,6 +151,14 @@ def run_pipeline(
         )
 
     try:
+        # Release BI's DuckDB handles so this process can open RW on the same file.
+        try:
+            from data360.bi.access import reset_bi_store
+
+            reset_bi_store()
+        except Exception:
+            pass
+
         with DeltaLiteStore() as store:
             for layer, stage_id, fn in stages:
                 _emit(
@@ -188,6 +196,13 @@ def run_pipeline(
         run.status = "succeeded"
         run.finished_at = _utc_now()
         _persist_run(run)
+        # Re-attach BI to refreshed gold tables for dashboards.
+        try:
+            from data360.bi.access import get_bi_store
+
+            get_bi_store().refresh()
+        except Exception:
+            pass
         _emit(
             ProgressEvent(
                 run_id=run_id,

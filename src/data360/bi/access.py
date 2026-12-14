@@ -72,17 +72,26 @@ class DuckDBGoldStore:
         if not duckdb_path.exists():
             raise RuntimeError(f"DuckDB file missing: {duckdb_path}")
 
+        self._duckdb = duckdb
         self._path = duckdb_path
-        self._conn = duckdb.connect(str(duckdb_path), read_only=True)
-        tables = {row[0] for row in self._conn.execute("SHOW TABLES").fetchall()}
+        # Probe once with a short-lived connection so we do not pin the file
+        # open (lakehouse needs RW access in the same process). Use default
+        # access mode so config matches lakehouse writers.
+        conn = duckdb.connect(str(duckdb_path))
+        try:
+            tables = {row[0] for row in conn.execute("SHOW TABLES").fetchall()}
+        finally:
+            conn.close()
         if not any(name in tables for name in self.REQUIRED_HINTS):
-            self._conn.close()
             raise RuntimeError(
                 "DuckDB present but no BI gold tables yet "
                 f"(looked for {self.REQUIRED_HINTS}; found {sorted(tables)[:20]})"
             )
         self._tables = tables
         self._fixture = FixtureStore()
+
+    def _open(self):
+        return self._duckdb.connect(str(self._path))
 
     def source(self) -> DataSource:
         return "duckdb-gold"
@@ -100,9 +109,13 @@ class DuckDBGoldStore:
         if has_gold or has_bi:
             view = "gold_bi_today_tiles" if has_gold else "bi_today_tiles"
             try:
-                result = self._conn.execute(f"SELECT * FROM {view}")
-                cols = [d[0] for d in result.description]
-                fetched = result.fetchall()
+                conn = self._open()
+                try:
+                    result = conn.execute(f"SELECT * FROM {view}")
+                    cols = [d[0] for d in result.description]
+                    fetched = result.fetchall()
+                finally:
+                    conn.close()
                 base = self._fixture.today()
                 if fetched and "use_case_id" in cols:
                     records = [dict(zip(cols, row, strict=False)) for row in fetched]
@@ -139,12 +152,17 @@ class DuckDBGoldStore:
             return None
         if "gold_bi_metrics" in self._tables:
             try:
-                row = self._conn.execute(
-                    "SELECT * FROM gold_bi_metrics WHERE id = ? LIMIT 1",
-                    [metric_id],
-                ).fetchone()
+                conn = self._open()
+                try:
+                    result = conn.execute(
+                        "SELECT * FROM gold_bi_metrics WHERE id = ? LIMIT 1",
+                        [metric_id],
+                    )
+                    row = result.fetchone()
+                    cols = [d[0] for d in result.description] if row is not None else []
+                finally:
+                    conn.close()
                 if row is not None:
-                    cols = [d[0] for d in self._conn.description]
                     mapped = dict(zip(cols, row, strict=False))
                     metric = detail.metric.model_copy(
                         update={
@@ -163,7 +181,8 @@ class DuckDBGoldStore:
         return self._fixture.reports().model_copy(update={"data_source": "duckdb-gold"})
 
     def close(self) -> None:
-        self._conn.close()
+        # Connections are ephemeral; nothing to close.
+        return None
 
 
 class BiFacade:
