@@ -1,0 +1,322 @@
+{
+  "generated_at": "2026-12-14T20:22:57Z",
+  "as_of": "2026-12-14T00:00:00Z",
+  "seed": 42,
+  "profile": "smoke",
+  "sizes": {
+    "history_days": 7,
+    "counterparties": 24,
+    "trades_per_day": 8,
+    "market_days": 7,
+    "gl_accounts": 40,
+    "applications": 12
+  },
+  "systems": [
+    {
+      "id": "finmechanics_fmc",
+      "files": [
+        "sources/finmechanics_fmc/deals.csv",
+        "sources/finmechanics_fmc/eod_mtm.json",
+        "sources/finmechanics_fmc/fi_holdings.xml",
+        "sources/finmechanics_fmc/irs_fixings.csv"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-DUP-FXSWAP-BANKX",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT",
+        "DEF-LATE-EOD-MTM",
+        "DEF-DOUBLE-COUNT-PNL"
+      ]
+    },
+    {
+      "id": "tradenet",
+      "files": [
+        "sources/tradenet/trades.csv",
+        "sources/tradenet/settlement_calendar.txt"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT",
+        "DEF-ORPHAN-TRADE",
+        "DEF-DOUBLE-COUNT-PNL"
+      ]
+    },
+    {
+      "id": "metatrader5",
+      "files": [
+        "sources/metatrader5/fx_trades.csv",
+        "sources/metatrader5/futures_positions.json"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-DUP-FXSWAP-BANKX",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT"
+      ]
+    },
+    {
+      "id": "finiq",
+      "files": [
+        "sources/finiq/fixed_income_positions.json"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT"
+      ]
+    },
+    {
+      "id": "flexcube",
+      "files": [
+        "sources/flexcube/customer_master.csv",
+        "sources/flexcube/elcm_limits.csv",
+        "sources/flexcube/desk_tenor_map.json",
+        "sources/flexcube/gl_balances.fw",
+        "sources/flexcube/credit_applications.json"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-RATING-STALE-DRIFT",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT",
+        "DEF-LIMIT-MASTER-GAP",
+        "DEF-NOSTRO-GL-MISMATCH"
+      ]
+    },
+    {
+      "id": "bloomberg_ice",
+      "files": [
+        "sources/bloomberg_ice/fx_mids.csv",
+        "sources/bloomberg_ice/curves_fibor_sofr_eibor.csv",
+        "sources/bloomberg_ice/cds_credit_spreads.json",
+        "sources/bloomberg_ice/ratings_feed.csv"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT"
+      ]
+    },
+    {
+      "id": "external_signals",
+      "files": [
+        "sources/external_signals/rating_watchlist.csv"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-RATING-STALE-DRIFT",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT"
+      ]
+    },
+    {
+      "id": "collateral_csa",
+      "files": [
+        "sources/collateral_csa/csa_schedule.csv"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-CSA-MISSING-THRESHOLD",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT"
+      ]
+    },
+    {
+      "id": "credit_bureau",
+      "files": [
+        "sources/credit_bureau/bureau_extract.csv",
+        "sources/credit_bureau/internal_scores.json"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT"
+      ]
+    },
+    {
+      "id": "alm",
+      "files": [
+        "sources/alm/nostro_balances.csv",
+        "sources/alm/maturity_ladder.csv",
+        "sources/alm/hqla_holdings.json",
+        "sources/alm/payment_flows.csv"
+      ],
+      "injected_defect_ids": [
+        "DEF-ID-MISMATCH-BANKX",
+        "DEF-NULL-FIELDS",
+        "DEF-TZ-DATE-DRIFT",
+        "DEF-CCY-CODE-DRIFT",
+        "DEF-NOSTRO-GL-MISMATCH"
+      ]
+    }
+  ],
+  "documents": [
+    "docs/policies/counterparty_limit_framework_v1.pdf",
+    "docs/policies/counterparty_limit_framework_v2.docx",
+    "docs/policies/counterparty_limit_framework_v2.txt",
+    "docs/guidelines/dxb_fx_desk_limit_note.txt",
+    "docs/policies/exposure_methodology_mtm_pfe.pdf",
+    "docs/policies/exception_approval_matrix.docx",
+    "docs/policies/collateral_csa_rules.pdf",
+    "docs/policies/liquidity_risk_policy.pdf",
+    "docs/policies/contingency_funding_plan.docx",
+    "docs/policies/funding_strategy_rules.txt",
+    "docs/policies/fx_trading_limits_pnl_control.pdf",
+    "docs/policies/credit_risk_policy.pdf",
+    "docs/policies/credit_decision_policy.docx",
+    "docs/guidelines/personal_loan_branch_flyer_outdated.txt",
+    "docs/policies/credit_fraud_rules.txt",
+    "docs/regulatory/uae_liquidity_guideline_extract.pdf",
+    "docs/regulatory/internal_memo_reg_mapping.txt"
+  ],
+  "ground_truth": "ground_truth/hero_scenarios.json",
+  "defects": [
+    {
+      "id": "DEF-ID-MISMATCH-BANKX",
+      "system": "multi",
+      "category": "customer_id_mismatch",
+      "description": "Bank X appears as CUST_8821 (Flexcube), BX_DXB (MetaTrader5), and BNKX (FinMechanics FMC) without a shared golden key in raw feeds.",
+      "affected_entities": [
+        "CPTY-BANKX-001",
+        "CUST_8821",
+        "BX_DXB",
+        "BNKX"
+      ],
+      "expected_dq_signal": "unresolved_party_aliases"
+    },
+    {
+      "id": "DEF-DUP-FXSWAP-BANKX",
+      "system": "finmechanics_fmc|metatrader5",
+      "category": "duplicate_booking",
+      "description": "Same economic USD/AED FX swap booked twice: FMC trade FMC-FXS-88021 and MT5 ticket MT5-991002 with different trade IDs.",
+      "affected_entities": [
+        "FMC-FXS-88021",
+        "MT5-991002",
+        "CPTY-BANKX-001"
+      ],
+      "expected_dq_signal": "duplicate_economic_trade"
+    },
+    {
+      "id": "DEF-CSA-MISSING-THRESHOLD",
+      "system": "collateral_csa",
+      "category": "missing_collateral_csa",
+      "description": "CSA schedule row for Bank X has null Independent Amount / threshold.",
+      "affected_entities": [
+        "CSA-BNKX-001",
+        "CPTY-BANKX-001"
+      ],
+      "expected_dq_signal": "null_csa_threshold"
+    },
+    {
+      "id": "DEF-RATING-STALE-DRIFT",
+      "system": "external_signals|flexcube",
+      "category": "stale_rating_drift",
+      "description": "External watchlist shows Bank Y downgraded to BBB+ while Flexcube customer master still holds A-.",
+      "affected_entities": [
+        "CPTY-BANKY-002",
+        "CUST_9910"
+      ],
+      "expected_dq_signal": "rating_source_conflict"
+    },
+    {
+      "id": "DEF-NULL-FIELDS",
+      "system": "multi",
+      "category": "nulls",
+      "description": "Sparse nulls on maturity, MTM, employment_status, HQLA encumbrance flag.",
+      "affected_entities": [
+        "various"
+      ],
+      "expected_dq_signal": "required_field_null"
+    },
+    {
+      "id": "DEF-TZ-DATE-DRIFT",
+      "system": "multi",
+      "category": "timezone_date_format_drift",
+      "description": "Trade timestamps mix UTC Z, Asia/Dubai offset, and DD/MM/YYYY vs YYYY-MM-DD.",
+      "affected_entities": [
+        "tradenet",
+        "metatrader5",
+        "finmechanics_fmc"
+      ],
+      "expected_dq_signal": "timestamp_parse_ambiguity"
+    },
+    {
+      "id": "DEF-CCY-CODE-DRIFT",
+      "system": "multi",
+      "category": "currency_code_inconsistency",
+      "description": "Currency codes alternate USD/US$/usd and AED/DH/aed across systems.",
+      "affected_entities": [
+        "USD",
+        "AED"
+      ],
+      "expected_dq_signal": "currency_code_normalize"
+    },
+    {
+      "id": "DEF-LATE-EOD-MTM",
+      "system": "finmechanics_fmc",
+      "category": "late_arriving_eod",
+      "description": "EOD MTM file for as-of-1 arrives after cut-off with valuation_status=LATE.",
+      "affected_entities": [
+        "FMC-EOD-LATE"
+      ],
+      "expected_dq_signal": "late_eod_file"
+    },
+    {
+      "id": "DEF-ORPHAN-TRADE",
+      "system": "tradenet",
+      "category": "orphan_trades",
+      "description": "TradeNet ticket TN-ORPHAN-77 references counterparty CUST_MISSING_00.",
+      "affected_entities": [
+        "TN-ORPHAN-77",
+        "CUST_MISSING_00"
+      ],
+      "expected_dq_signal": "orphan_counterparty_ref"
+    },
+    {
+      "id": "DEF-LIMIT-MASTER-GAP",
+      "system": "flexcube",
+      "category": "limit_master_gaps",
+      "description": "ELCM limit rows use tenor buckets 0-1Y/1-5Y while desk books ON/1W/1M; ACME corporate has no FX_SWAP limit row.",
+      "affected_entities": [
+        "CPTY-CORP-ACME-010",
+        "ELCM"
+      ],
+      "expected_dq_signal": "limit_product_tenor_gap"
+    },
+    {
+      "id": "DEF-NOSTRO-GL-MISMATCH",
+      "system": "flexcube|alm",
+      "category": "cash_recon_break",
+      "description": "AED nostro balance disagrees with Flexcube GL cash by ~1.25M AED.",
+      "affected_entities": [
+        "NOSTRO-AED-001",
+        "GL-100100"
+      ],
+      "expected_dq_signal": "nostro_gl_break"
+    },
+    {
+      "id": "DEF-DOUBLE-COUNT-PNL",
+      "system": "finmechanics_fmc|tradenet",
+      "category": "parallel_system_double_count",
+      "description": "FX spot booked in both FMC and TradeNet without cancel linkage.",
+      "affected_entities": [
+        "FMC-FXS-PNL-DUP",
+        "TN-FXS-PNL-DUP"
+      ],
+      "expected_dq_signal": "cross_system_double_count"
+    }
+  ],
+  "defect_count": 12,
+  "notes": "Raw extracts are intentionally messy. Silver/Gold harmonization and DQ should resolve aliases to golden IDs and surface defect_ids listed here."
+}

@@ -1,0 +1,125 @@
+{
+  "positions": [
+    {
+      "portfolio_id": "FI-WEALTH-ACME",
+      "client_code": "ACME_LLC",
+      "isin": "XS1987654321",
+      "instrument": "ACME 5.1% 2029",
+      "qty": "10000000",
+      "ccy": "USD",
+      "dirty_price": "101.25",
+      "as_of": "2026-12-14",
+      "asset_class": "CORP_BOND"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-000",
+      "client_code": "SYN0006",
+      "isin": "XS2000000000",
+      "instrument": "Cedar Telecom FZCO 6 note",
+      "qty": "16738213",
+      "ccy": "AED",
+      "dirty_price": "103.7801",
+      "as_of": "2026-12-08",
+      "asset_class": "SUKUK"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-001",
+      "client_code": "SYN0014",
+      "isin": "XS2000000001",
+      "instrument": "Cedar Telecom FZCO 1 note",
+      "qty": "2425779",
+      "ccy": "EUR",
+      "dirty_price": "90.7324",
+      "as_of": "2026-12-13",
+      "asset_class": "CORP_BOND"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-002",
+      "client_code": "SYN0018",
+      "isin": "XS2000000002",
+      "instrument": "Cedar Telecom FZCO 1 note",
+      "qty": "16397427",
+      "ccy": "AED",
+      "dirty_price": "86.1565",
+      "as_of": "2026-12-08",
+      "asset_class": "CD"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-003",
+      "client_code": "SYN0018",
+      "isin": "XS2000000003",
+      "instrument": "Cedar Telecom FZCO 1 note",
+      "qty": "17011196",
+      "ccy": "USD",
+      "dirty_price": "100.9933",
+      "as_of": "2026-12-09",
+      "asset_class": "CORP_BOND"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-004",
+      "client_code": "SYN0007",
+      "isin": "XS2000000004",
+      "instrument": "Palm Retail Group 7 note",
+      "qty": "2800465",
+      "ccy": "AED",
+      "dirty_price": "96.1202",
+      "as_of": "2026-12-09",
+      "asset_class": "CD"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-005",
+      "client_code": "SYN0014",
+      "isin": "XS2000000005",
+      "instrument": "Cedar Telecom FZCO 1 note",
+      "qty": "13021683",
+      "ccy": "US$",
+      "dirty_price": "109.4862",
+      "as_of": "2026-12-11",
+      "asset_class": "SUKUK"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-006",
+      "client_code": "SYN0018",
+      "isin": "XS2000000006",
+      "instrument": "Cedar Telecom FZCO 1 note",
+      "qty": "2822512",
+      "ccy": "DH",
+      "dirty_price": "99.4525",
+      "as_of": "2026-12-12",
+      "asset_class": "SUKUK"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-007",
+      "client_code": "SYN0007",
+      "isin": "XS2000000007",
+      "instrument": "Palm Retail Group 7 note",
+      "qty": "4168466",
+      "ccy": "EUR",
+      "dirty_price": "100.8344",
+      "as_of": "2026-12-12",
+      "asset_class": "GOVT_BOND"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-008",
+      "client_code": "SYN0017",
+      "isin": "XS2000000008",
+      "instrument": "Nexus Construction L note",
+      "qty": "5313637",
+      "ccy": "EUR",
+      "dirty_price": "98.3922",
+      "as_of": "2026-12-11",
+      "asset_class": "GOVT_BOND"
+    },
+    {
+      "portfolio_id": "FI-WEALTH-009",
+      "client_code": "SYN0006",
+      "isin": "XS2000000009",
+      "instrument": "Cedar Telecom FZCO 6 note",
+      "qty": "13661881",
+      "ccy": "usd",
+      "dirty_price": "93.5416",
+      "as_of": "2026-12-14",
+      "asset_class": "CD"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
+3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>endobj
+4 0 obj<< /Length 916 >>stream
+BT
+/F1 11 Tf
+14 TL
+50 800 Td
+(Counterparty Limit Framework ? Version 1.0 \(SUPERSEDED\)) Tj
+T*
+() Tj
+T*
+(Document ID: POL-CPTY-LIMIT-2024-v1 | Owner: Market Risk | Effective: 2024-01-15 | Status:) Tj
+T*
+(SUPERSEDED) Tj
+T*
+() Tj
+T*
+(Purpose: Define counterparty limit setting, monitoring and breach handling for treasury) Tj
+T*
+(products.) Tj
+T*
+() Tj
+T*
+(Terminology in this version uses 'Unused Capacity' for remaining limit.) Tj
+T*
+() Tj
+T*
+(Decision thresholds: utilization below 75% Approve; 75% to 100% Refer to Credit Officer;) Tj
+T*
+(above 100% Block unless temporary excess is approved.) Tj
+T*
+() Tj
+T*
+(Exposure = MTM + add-on. Collateral is ignored unless CSA is fully documented.) Tj
+T*
+() Tj
+T*
+(Tenor buckets: ON, 1W, 1M, 3M, 6M, 1Y, 2Y, 5Y \(desk convention\).) Tj
+T*
+() Tj
+T*
+(Note: This version is retained for change-monitoring demos and must not be treated as) Tj
+T*
+(authoritative.) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+5 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000111 00000 n 
+0000000235 00000 n 
+0000001200 00000 n 
+trailer<< /Size 6 /Root 1 0 R >>
+startxref
+1268
+%%EOF

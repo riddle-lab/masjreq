@@ -1,0 +1,148 @@
+{
+  "applications": [
+    {
+      "app_id": "APP-5500",
+      "cust_id": "CUST_5501",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "250000",
+      "ccy": "USD",
+      "income_monthly": "18000",
+      "employment_status": "",
+      "dti_internal": "0.38",
+      "submitted_at": "2026-11-25",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5501",
+      "cust_id": "CUST_5601",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "236862",
+      "ccy": "AED",
+      "income_monthly": "20870",
+      "employment_status": "SELF",
+      "dti_internal": "0.38",
+      "submitted_at": "2026-12-04",
+      "duplicate_of": "APP-5500"
+    },
+    {
+      "app_id": "APP-5502",
+      "cust_id": "CUST_5602",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "242098",
+      "ccy": "AED",
+      "income_monthly": "23495",
+      "employment_status": "EMPLOYED",
+      "dti_internal": "0.53",
+      "submitted_at": "2026-11-27",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5503",
+      "cust_id": "CUST_5603",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "427860",
+      "ccy": "AED",
+      "income_monthly": "31148",
+      "employment_status": "EMPLOYED",
+      "dti_internal": "0.54",
+      "submitted_at": "2026-11-24",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5504",
+      "cust_id": "CUST_5604",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "498161",
+      "ccy": "AED",
+      "income_monthly": "22294",
+      "employment_status": "EMPLOYED",
+      "dti_internal": "0.15",
+      "submitted_at": "2026-11-28",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5505",
+      "cust_id": "CUST_5605",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "328496",
+      "ccy": "USD",
+      "income_monthly": "38445",
+      "employment_status": "SELF",
+      "dti_internal": "0.47",
+      "submitted_at": "2026-11-25",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5506",
+      "cust_id": "CUST_5606",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "494726",
+      "ccy": "AED",
+      "income_monthly": "19603",
+      "employment_status": "SELF",
+      "dti_internal": "0.56",
+      "submitted_at": "2026-11-26",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5507",
+      "cust_id": "CUST_5607",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "411695",
+      "ccy": "AED",
+      "income_monthly": "30567",
+      "employment_status": "EMPLOYED",
+      "dti_internal": "0.61",
+      "submitted_at": "2026-12-11",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5508",
+      "cust_id": "CUST_5608",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "392016",
+      "ccy": "AED",
+      "income_monthly": "28741",
+      "employment_status": "SELF",
+      "dti_internal": "0.22",
+      "submitted_at": "2026-12-13",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5509",
+      "cust_id": "CUST_5609",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "378926",
+      "ccy": "AED",
+      "income_monthly": "20040",
+      "employment_status": "SELF",
+      "dti_internal": "0.36",
+      "submitted_at": "2026-12-09",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5510",
+      "cust_id": "CUST_5610",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "218688",
+      "ccy": "USD",
+      "income_monthly": "24948",
+      "employment_status": "EMPLOYED",
+      "dti_internal": "0.66",
+      "submitted_at": "2026-12-02",
+      "duplicate_of": ""
+    },
+    {
+      "app_id": "APP-5511",
+      "cust_id": "CUST_5611",
+      "product": "PERSONAL_LOAN",
+      "amount_requested": "276031",
+      "ccy": "AED",
+      "income_monthly": "17169",
+      "employment_status": "EMPLOYED",
+      "dti_internal": "0.53",
+      "submitted_at": "2026-12-04",
+      "duplicate_of": ""
+    }
+  ]
+}

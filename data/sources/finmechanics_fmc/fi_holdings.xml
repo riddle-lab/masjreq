@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Holdings>
+  <Instrument>
+    <isin>AE1000000000</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Emirates Pearl 1</issuer>
+    <ccy>usd</ccy>
+    <notional>33489004.86</notional>
+    <coupon>6.159</coupon>
+    <maturity>2036-06-12</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000001</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Al Noor Treasury 9</issuer>
+    <ccy>usd</ccy>
+    <notional>14121806.04</notional>
+    <coupon>2.107</coupon>
+    <maturity>2036-10-07</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000002</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Oasis Interbank 4</issuer>
+    <ccy>DH</ccy>
+    <notional>49773520.72</notional>
+    <coupon>3.072</coupon>
+    <maturity>2034-01-05</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000003</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Al Noor Treasury 9</issuer>
+    <ccy>US$</ccy>
+    <notional>34095521.12</notional>
+    <coupon>2.258</coupon>
+    <maturity>2036-04-06</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000004</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Crescent Markets 11</issuer>
+    <ccy>USD</ccy>
+    <notional>26607764.80</notional>
+    <coupon>5.561</coupon>
+    <maturity>2031-08-19</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered />
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000005</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Oasis Interbank 4</issuer>
+    <ccy>usd</ccy>
+    <notional>42371902.05</notional>
+    <coupon>2.352</coupon>
+    <maturity>2036-06-30</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000006</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Oasis Interbank 4</issuer>
+    <ccy>AED</ccy>
+    <notional>46649229.39</notional>
+    <coupon>4.455</coupon>
+    <maturity>2029-01-17</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered />
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000007</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Crescent Markets 19</issuer>
+    <ccy>aed</ccy>
+    <notional>12434059.17</notional>
+    <coupon>4.512</coupon>
+    <maturity>2033-08-20</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+</Holdings>

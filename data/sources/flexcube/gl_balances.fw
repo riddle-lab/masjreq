@@ -1,0 +1,42 @@
+gl_accountgl_name                     ccy   balance           as_of       
+100000    Interest Income             SAR   50934620.01       2026-12-14  
+100001    HQLA Securities             INR   5876861.33        2026-12-14  
+100002    Interest Income             AED   -6361970.89       2026-12-14  
+100003    Cash AED Nostro             DH    42511950.19       2026-12-14  
+100004    Cash USD Nostro             SAR   63131698.31       2026-12-14  
+100005    Cash USD Nostro             EUR   9886657.71        2026-12-14  
+100006    Suspense Mapping Gap        INR   70186389.93       2026-12-14  
+100007    Cash AED Nostro             DH    -29999038.97      2026-12-14  
+100008    HQLA Securities             SAR   -45509351.43      2026-12-14  
+100009    FX PnL Realized             usd   34909100.74       2026-12-14  
+100010    Cash USD Nostro             SAR   -22540187.82      2026-12-14  
+100011    Cash USD Nostro             US$   13155801.68       2026-12-14  
+100012    Cash USD Nostro             SAR   -38710633.19      2026-12-14  
+100013    HQLA Securities             EUR   76099007.17       2026-12-14  
+100014    Customer Loans              EUR   76365125.58       2026-12-14  
+100015    Suspense Mapping Gap        GBP   51743954.32       2026-12-14  
+100016    HQLA Securities             SAR   -30169133.49      2026-12-14  
+100017    Customer Loans              INR   76444200.78       2026-12-14  
+100018    FX PnL Realized             usd   -27244680.88      2026-12-14  
+100019    Customer Loans              usd   78526187.55       2026-12-14  
+100020    Suspense Mapping Gap        USD   34636996.43       2026-12-14  
+100021    Interest Income             AED   56404752.16       2026-12-14  
+100022    HQLA Securities             EUR   2782940.25        2026-12-14  
+100023    Cash AED Nostro             US$   60337401.93       2026-12-14  
+100024    Suspense Mapping Gap        EUR   65752323.73       2026-12-14  
+100025    Suspense Mapping Gap        DH    -39228935.59      2026-12-14  
+100026    Interest Income             EUR   -20159053.65      2026-12-14  
+100027    Cash AED Nostro             US$   59311550.07       2026-12-14  
+100028    Suspense Mapping Gap        INR   76183863.70       2026-12-14  
+100029    FX PnL Unrealized           SAR   20861019.54       2026-12-14  
+100030    Suspense Mapping Gap        INR   63395840.52       2026-12-14  
+100031    Interest Income             AED   51562446.06       2026-12-14  
+100032    HQLA Securities             EUR   -22895998.28      2026-12-14  
+100033    Cash AED Nostro             aed   40341901.19       2026-12-14  
+100034    Interest Income             AED   2740623.88        2026-12-14  
+100035    FX PnL Unrealized           INR   50775156.62       2026-12-14  
+100036    Interest Income             GBP   27571850.82       2026-12-14  
+100037    FX PnL Realized             EUR   17089044.90       2026-12-14  
+100038    FX PnL Unrealized           EUR   15347951.35       2026-12-14  
+100039    Suspense Mapping Gap        GBP   15223094.76       2026-12-14  
+100100    Cash AED Nostro             AED   125000000.00      2026-12-14  

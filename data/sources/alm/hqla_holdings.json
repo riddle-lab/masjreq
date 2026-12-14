@@ -1,0 +1,28 @@
+{
+  "holdings": [
+    {
+      "asset_id": "HQLA-UAE-001",
+      "description": "UAE T-Bill",
+      "level": "L1",
+      "market_value_aed": "85000000.00",
+      "encumbered": "",
+      "as_of": "2026-12-14"
+    },
+    {
+      "asset_id": "HQLA-USD-001",
+      "description": "US Treasury",
+      "level": "L1",
+      "market_value_aed": "91812500.0000",
+      "encumbered": "N",
+      "as_of": "2026-12-14"
+    }
+  ],
+  "lcr": {
+    "as_of": "2026-12-14",
+    "hqla_aed": "176825000.00",
+    "net_outflows_30d_aed": "145000000.00",
+    "lcr_ratio": "1.2195",
+    "policy_minimum": "1.00",
+    "buffer_target": "1.10"
+  }
+}

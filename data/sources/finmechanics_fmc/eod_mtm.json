@@ -1,0 +1,221 @@
+{
+  "as_of": "2026-12-14",
+  "valuations": [
+    {
+      "valuation_id": "EOD-FMC-FXS-88021-2026-12-13",
+      "trade_id": "FMC-FXS-88021",
+      "as_of": "2026-12-13",
+      "mtm_aed": "1850000.00",
+      "curve": "EIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-FXS-PNL-DUP-2026-12-13",
+      "trade_id": "FMC-FXS-PNL-DUP",
+      "as_of": "2026-12-13",
+      "mtm_aed": "12500.00",
+      "curve": "AED_FIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-SUK-88001-2026-12-13",
+      "trade_id": "FMC-SUK-88001",
+      "as_of": "2026-12-13",
+      "mtm_aed": "2204368.98",
+      "curve": "USD_SOFR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-REP-88002-2026-12-13",
+      "trade_id": "FMC-REP-88002",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-79560.59",
+      "curve": "USD_SOFR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-FX_-88003-2026-12-13",
+      "trade_id": "FMC-FX_-88003",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-1662086.23",
+      "curve": "USD_SOFR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-FX_-88004-2026-12-13",
+      "trade_id": "FMC-FX_-88004",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-1215638.80",
+      "curve": "EIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-BON-88005-2026-12-13",
+      "trade_id": "FMC-BON-88005",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-1879564.67",
+      "curve": "EIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-BON-88006-2026-12-13",
+      "trade_id": "FMC-BON-88006",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-224037.62",
+      "curve": "AED_FIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-IRS-88007-2026-12-13",
+      "trade_id": "FMC-IRS-88007",
+      "as_of": "2026-12-13",
+      "mtm_aed": "630453.35",
+      "curve": "USD_SOFR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-MM_-88008-2026-12-13",
+      "trade_id": "FMC-MM_-88008",
+      "as_of": "2026-12-13",
+      "mtm_aed": "820240.64",
+      "curve": "AED_FIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-MM_-88009-2026-12-13",
+      "trade_id": "FMC-MM_-88009",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-802528.03",
+      "curve": "EIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-REP-88010-2026-12-13",
+      "trade_id": "FMC-REP-88010",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-593172.11",
+      "curve": "AED_FIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-REP-88011-2026-12-13",
+      "trade_id": "FMC-REP-88011",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-972675.11",
+      "curve": "AED_FIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-MM_-88012-2026-12-13",
+      "trade_id": "FMC-MM_-88012",
+      "as_of": "2026-12-13",
+      "mtm_aed": "1963259.83",
+      "curve": "EIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-SUK-88013-2026-12-13",
+      "trade_id": "FMC-SUK-88013",
+      "as_of": "2026-12-13",
+      "mtm_aed": "147649.06",
+      "curve": "AED_FIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-FX_-88014-2026-12-13",
+      "trade_id": "FMC-FX_-88014",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-1754912.21",
+      "curve": "EIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-BON-88015-2026-12-13",
+      "trade_id": "FMC-BON-88015",
+      "as_of": "2026-12-13",
+      "mtm_aed": "104770.40",
+      "curve": "USD_SOFR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-REP-88016-2026-12-13",
+      "trade_id": "FMC-REP-88016",
+      "as_of": "2026-12-13",
+      "mtm_aed": "1165944.53",
+      "curve": "USD_SOFR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-FX_-88017-2026-12-13",
+      "trade_id": "FMC-FX_-88017",
+      "as_of": "2026-12-13",
+      "mtm_aed": "194553.95",
+      "curve": "EIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-FX_-88018-2026-12-13",
+      "trade_id": "FMC-FX_-88018",
+      "as_of": "2026-12-13",
+      "mtm_aed": "1797439.23",
+      "curve": "USD_SOFR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-BON-88019-2026-12-13",
+      "trade_id": "FMC-BON-88019",
+      "as_of": "2026-12-13",
+      "mtm_aed": "495207.08",
+      "curve": "EIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-FX_-88020-2026-12-13",
+      "trade_id": "FMC-FX_-88020",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-136811.20",
+      "curve": "AED_FIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "EOD-FMC-MM_-88021-2026-12-13",
+      "trade_id": "FMC-MM_-88021",
+      "as_of": "2026-12-13",
+      "mtm_aed": "-1225559.97",
+      "curve": "AED_FIBOR",
+      "valuation_status": "FINAL",
+      "received_ts": "2026-12-13T18:05:00Z"
+    },
+    {
+      "valuation_id": "FMC-EOD-LATE",
+      "trade_id": "FMC-FXS-88021",
+      "as_of": "2026-12-13",
+      "mtm_aed": "1842500.00",
+      "curve": "USD_SOFR",
+      "valuation_status": "LATE",
+      "received_ts": "2026-12-14T02:41:00Z"
+    }
+  ]
+}

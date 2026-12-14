@@ -1,0 +1,25 @@
+cust_id,legal_name,cust_type,country,rating,cif_status,address
+CUST_8821,Bank X Interbank Dubai,FI,AE,A,ACTIVE,PO Box 6703 Dubai
+CUST_9910,Bank Y Gulf Markets,FI,AE,A-,ACTIVE,PO Box 6992 Dubai
+CUST_4402,ACME Corporate LLC,CORP,AE,BBB,ACTIVE,PO Box 4551 Dubai
+CUST_5501,Rania Al Maktoum (retail demo),RET,AE,n/a,ACTIVE,PO Box 199 Dubai
+CUST_7001,Emirates Pearl 1,FI,AE,A-,ACTIVE,PO Box 1826 Dubai
+CUST_7002,Marina Capital 2,FI,AE,A+,ACTIVE,PO Box 4885 Dubai
+CUST_7003,Al Noor Treasury 3,FI,AE,A-,ACTIVE,PO Box 2400 Dubai
+CUST_7004,Oasis Interbank 4,FI,AE,A,ACTIVE,PO Box 6617 Dubai
+CUST_7005,Desert Falcon 5,FI,AE,A,ACTIVE,PO Box 9553 Dubai
+CUST_7006,Cedar Telecom FZCO 6,CORP,AE,BBB-,ACTIVE,PO Box 9530 Dubai
+CUST_7007,Palm Retail Group 7,CORP,AE,AA,ACTIVE,PO Box 4184 Dubai
+CUST_7008,Desert Falcon 8,FI,AE,BBB,ACTIVE,PO Box 3583 Dubai
+CUST_7009,Al Noor Treasury 9,FI,AE,AA-,ACTIVE,PO Box 9365 Dubai
+CUST_7010,Ras Al Khaimah FI 10,FI,AE,A+,ACTIVE,PO Box 7870 Dubai
+CUST_7011,Crescent Markets 11,FI,AE,BB+,ACTIVE,PO Box 9638 Dubai
+CUST_7012,Ras Al Khaimah FI 12,FI,AE,A+,ACTIVE,PO Box 2187 Dubai
+CUST_7013,Desert Falcon 13,FI,AE,BBB-,ACTIVE,PO Box 1649 Dubai
+CUST_7014,Cedar Telecom FZCO 14,CORP,AE,BBB,ACTIVE,PO Box 5144 Dubai
+CUST_7015,Amber Food Holdings 15,CORP,AE,BBB,ACTIVE,PO Box 833 Dubai
+CUST_7016,Gulf Horizon 16,FI,AE,A-,ACTIVE,
+CUST_7017,Nexus Construction LLC 17,CORP,AE,AAA,ACTIVE,PO Box 3499 Dubai
+CUST_7018,Cedar Telecom FZCO 18,CORP,AE,AA,ACTIVE,PO Box 9230 Dubai
+CUST_7019,Crescent Markets 19,FI,AE,AA,ACTIVE,PO Box 5767 Dubai
+CUST_7020,Oasis Interbank 20,FI,AE,AAA,ACTIVE,PO Box 5954 Dubai
