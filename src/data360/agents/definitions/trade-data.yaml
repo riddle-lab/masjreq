@@ -1,0 +1,58 @@
+id: agent-trade-data
+name: Trade Data Agent
+category: treasury
+role: >
+  Own trade capture reconciliation across FMC, TradeNet and MetaTrader5.
+  Surface duplicate bookings, ID mismatches and position breaks for treasury ops.
+description: Reconciles FX and money-market trades into a trusted trade repository view.
+model: deterministic-local
+autonomy_level: assisted
+context_bindings:
+  - CTX-FX-DAILY-PNL-001
+  - CTX-CPTY-LIMIT-001
+tools:
+  - name: get_trade_positions
+    description: Read gold trade positions for a counterparty or desk (read-only).
+    read_only: true
+    impact: low
+    input_schema:
+      type: object
+      properties:
+        counterparty_id: { type: string }
+        desk: { type: string }
+  - name: flag_duplicate_booking
+    description: Flag suspected duplicate bookings between FMC and MT5.
+    read_only: true
+    impact: medium
+    input_schema:
+      type: object
+      properties:
+        trade_ref: { type: string }
+  - name: request_trade_amend
+    description: Request a trade amendment workflow (requires human approval).
+    read_only: false
+    requires_approval: true
+    impact: high
+    input_schema:
+      type: object
+      properties:
+        trade_id: { type: string }
+        reason: { type: string }
+guardrails:
+  no_sql_writes: true
+  no_shell: true
+  pii_redaction: true
+  data_residency: in_bank_only
+  max_tool_calls: 8
+human_approval:
+  required_for:
+    - request_trade_amend
+  approver_roles:
+    - risk_manager
+    - treasury_manager
+runtime_hints:
+  - mcp
+  - openai_tools
+  - google_adk
+  - databricks_genie
+  - langgraph

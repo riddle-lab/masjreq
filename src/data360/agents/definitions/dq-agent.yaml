@@ -1,0 +1,36 @@
+id: agent-dq
+name: Data Quality Agent
+category: data_engineering
+role: Run bounded DQ checks, summarize quarantine, and propose rule updates for IDQ sync.
+description: Engineering DQ co-pilot over bronze/silver/gold.
+model: deterministic-local
+autonomy_level: assisted
+context_bindings: []
+tools:
+  - name: get_dq_summary
+    description: Summarize DQ scores and quarantine counts by layer.
+    read_only: true
+    impact: low
+  - name: propose_dq_rule
+    description: Propose a new DQ rule for human review before IDQ push.
+    read_only: false
+    requires_approval: true
+    impact: medium
+guardrails:
+  no_sql_writes: true
+  no_shell: true
+  pii_redaction: true
+  data_residency: in_bank_only
+  max_tool_calls: 8
+human_approval:
+  required_for:
+    - propose_dq_rule
+  approver_roles:
+    - data_engineer
+    - governance_lead
+runtime_hints:
+  - mcp
+  - openai_tools
+  - google_adk
+  - databricks_genie
+  - langgraph

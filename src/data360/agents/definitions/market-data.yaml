@@ -1,0 +1,35 @@
+id: agent-market-data
+name: Market Data Agent
+category: treasury
+role: Serve Bloomberg/ICE mid rates and flag stale or skewed snapshots used in MTM.
+description: Market data quality and snapshot agent.
+model: deterministic-local
+autonomy_level: assisted
+context_bindings:
+  - CTX-FX-DAILY-PNL-001
+  - CTX-FUNDING-LIQUIDITY-001
+tools:
+  - name: get_mid_rates
+    description: Read mid rates for AED/USD/EUR/GBP/SAR/INR pairs.
+    read_only: true
+    impact: low
+  - name: flag_stale_snapshot
+    description: Flag rate snapshots older than policy SLA.
+    read_only: true
+    impact: medium
+guardrails:
+  no_sql_writes: true
+  no_shell: true
+  pii_redaction: true
+  data_residency: in_bank_only
+  max_tool_calls: 6
+human_approval:
+  required_for: []
+  approver_roles:
+    - data_engineer
+runtime_hints:
+  - mcp
+  - openai_tools
+  - google_adk
+  - databricks_genie
+  - langgraph
