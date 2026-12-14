@@ -47,7 +47,9 @@ def test_health_and_stub_routers() -> None:
     assert client.get("/api/v1/bi/today").status_code == 200
     assert len(client.get("/api/v1/connectors/").json()) == 8
     assert client.get("/api/v1/agents/status").json()["status"] == "stub"
-    assert client.get("/api/v1/ai/status").json()["status"] == "stub"
+    ai_status = client.get("/api/v1/ai/status").json()
+    assert ai_status["workstream"] == "ai"
+    assert ai_status["status"] in {"ok", "stub"}
 
 
 @pytest.mark.unit

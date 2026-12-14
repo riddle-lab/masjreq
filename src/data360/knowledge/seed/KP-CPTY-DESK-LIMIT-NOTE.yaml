@@ -1,0 +1,119 @@
+id: KP-CPTY-DESK-LIMIT-NOTE
+name: DXB FX desk limit operating note
+domain: treasury
+status: ready_for_review
+version: 0.1.0
+owner: FX Desk Head
+business_summary: Informal DXB FX desk operating note allowing clear-to-trade under
+  85% utilization. CONFLICTS with enterprise 80% refer threshold.
+business_unit: Treasury
+confidence_overall: low
+sub_domain: limits
+category: ''
+taxonomy: []
+description: ''
+keywords:
+- desk note
+- spare limit
+- 85%
+- clear-to-trade
+synonyms:
+- spare limit
+entities: []
+derived_terms: []
+decisions_supported:
+- approve
+- refer
+rules:
+- id: R1
+  name: Desk clear-to-trade band
+  business_rule: Dealers may treat utilization under 85% as clear-to-trade without
+    referral.
+  uses: []
+  keywords: []
+  entities: []
+  attributes: []
+  conditions: []
+  exceptions: []
+  dependencies: []
+  sequence: 1
+  if_rule_fails:
+    decision: refer
+    reason: Above desk informal threshold
+  source:
+    document_id: DOC-DXB_FX_DESK_LIMIT_NOTE
+    document_name: dxb_fx_desk_limit_note
+    document_version: '1'
+    section: ''
+    page: 1
+    snippet: utilization under 85% as clear-to-trade
+    location: p.1
+  confidence:
+    level: low
+    score: 0.35
+    rationale: Informal desk note — not Board policy
+    factors: []
+thresholds_and_limits:
+- name: utilization_amber
+  value: '0.85'
+  unit: ratio
+  description: Informal desk refer threshold (CONFLICTS with enterprise 80%)
+  applies_to: ''
+  confidence:
+    level: low
+    score: 0.35
+    rationale: Conflicts with KP-CPTY-LIMIT-HEADROOM
+    factors: []
+  source: null
+exceptions: []
+decision_flow:
+  source: extracted
+  steps:
+  - check_utilization
+  - desk_decide
+  nodes: []
+final_decision_logic:
+  decision_order: []
+  possible_decisions: []
+required_data_inputs: []
+source:
+  document_id: DOC-DXB_FX_DESK_LIMIT_NOTE
+  document_name: dxb_fx_desk_limit_note
+  document_version: '1'
+  section: ''
+  page: 1
+  snippet: ''
+  location: p.1
+source_sections: []
+governance:
+  owner: FX Desk Head
+  owning_function: ''
+  steward: ''
+  business_unit: Treasury
+  status: ready_for_review
+  version: 0.1.0
+  created_at: '2026-12-14T00:00:00Z'
+  created_by: seed
+  last_changed_at: ''
+  last_changed_by: ''
+  last_reviewed_at: ''
+  last_reviewed_by: ''
+  approved_at: ''
+  approved_by: ''
+  effective_from: ''
+  expiry_date: '2027-06-01'
+  review_cadence: 6_months
+  authoritative: false
+  shared_with_bus: []
+  requires_supervisor: true
+confidence:
+  level: low
+  score: 0.35
+  rationale: Extracted from informal desk note; conflicts with enterprise policy
+  factors: []
+audit_trail: []
+config_version: 1.0.0
+extractor: seed
+source_fingerprint: seed-desk
+use_cases:
+- UC-CPTY-LIMIT

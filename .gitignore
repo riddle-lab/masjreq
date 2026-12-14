@@ -19,6 +19,13 @@ __pycache__/
 !/data/docs/**
 !/data/ground_truth/
 !/data/ground_truth/**
+!/data/kps/
+!/data/kps/**
+# Runtime-only under kps (uploads, indexes)
+/data/kps/documents/
+/data/kps/_index/
+/data/kps/config/
+/data/kps/versions/
 *.parquet
 *.parquet.crc
 
