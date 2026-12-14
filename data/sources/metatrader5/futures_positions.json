@@ -1,66 +1,66 @@
 [
   {
     "ticket": "MT5-FUT-1",
-    "symbol": "EURUSD_F",
+    "symbol": "USDAED_F",
     "expiry": "2027-01-13",
-    "lots": "20",
-    "mark": "3.66777",
+    "lots": "88",
+    "mark": "3.74707",
     "account": "DXB-FX-01"
   },
   {
     "ticket": "MT5-FUT-2",
     "symbol": "USDAED_F",
     "expiry": "2027-02-12",
-    "lots": "6",
-    "mark": "3.75668",
+    "lots": "71",
+    "mark": "3.71197",
     "account": "DXB-FX-01"
   },
   {
     "ticket": "MT5-FUT-3",
     "symbol": "EURUSD_F",
     "expiry": "2027-03-14",
-    "lots": "21",
-    "mark": "3.60093",
+    "lots": "95",
+    "mark": "3.76079",
     "account": "DXB-FX-01"
   },
   {
     "ticket": "MT5-FUT-4",
-    "symbol": "EURUSD_F",
+    "symbol": "USDAED_F",
     "expiry": "2027-04-13",
-    "lots": "89",
-    "mark": "3.60537",
+    "lots": "8",
+    "mark": "3.71142",
     "account": "DXB-FX-01"
   },
   {
     "ticket": "MT5-FUT-5",
-    "symbol": "EURUSD_F",
+    "symbol": "USDAED_F",
     "expiry": "2027-05-13",
-    "lots": "81",
-    "mark": "3.61110",
+    "lots": "53",
+    "mark": "3.68934",
     "account": "DXB-FX-01"
   },
   {
     "ticket": "MT5-FUT-6",
-    "symbol": "USDAED_F",
+    "symbol": "EURUSD_F",
     "expiry": "2027-06-12",
-    "lots": "27",
-    "mark": "3.60338",
+    "lots": "62",
+    "mark": "3.69823",
     "account": "DXB-FX-01"
   },
   {
     "ticket": "MT5-FUT-7",
     "symbol": "EURUSD_F",
     "expiry": "2027-07-12",
-    "lots": "23",
-    "mark": "3.69957",
+    "lots": "93",
+    "mark": "3.69653",
     "account": "DXB-FX-01"
   },
   {
     "ticket": "MT5-FUT-8",
     "symbol": "USDAED_F",
     "expiry": "2027-08-11",
-    "lots": "14",
-    "mark": "3.73436",
+    "lots": "74",
+    "mark": "3.63373",
     "account": "DXB-FX-01"
   }
 ]

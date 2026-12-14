@@ -3,89 +3,309 @@
   <Instrument>
     <isin>AE1000000000</isin>
     <instrument_type>SUKUK</instrument_type>
-    <issuer>Emirates Pearl 1</issuer>
-    <ccy>usd</ccy>
-    <notional>33489004.86</notional>
-    <coupon>6.159</coupon>
-    <maturity>2036-06-12</maturity>
-    <hqla_eligible>Y</hqla_eligible>
-    <encumbered>N</encumbered>
+    <issuer>Crescent Markets 36</issuer>
+    <ccy>US$</ccy>
+    <notional>7930734.47</notional>
+    <coupon>2.190</coupon>
+    <maturity>2029-12-23</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>Y</encumbered>
   </Instrument>
   <Instrument>
     <isin>AE1000000001</isin>
     <instrument_type>SUKUK</instrument_type>
-    <issuer>Al Noor Treasury 9</issuer>
-    <ccy>usd</ccy>
-    <notional>14121806.04</notional>
-    <coupon>2.107</coupon>
-    <maturity>2036-10-07</maturity>
-    <hqla_eligible>Y</hqla_eligible>
+    <issuer>Oasis Interbank 256</issuer>
+    <ccy>AED</ccy>
+    <notional>16976414.46</notional>
+    <coupon>2.112</coupon>
+    <maturity>2035-11-18</maturity>
+    <hqla_eligible>N</hqla_eligible>
     <encumbered>Y</encumbered>
   </Instrument>
   <Instrument>
     <isin>AE1000000002</isin>
     <instrument_type>SUKUK</instrument_type>
-    <issuer>Oasis Interbank 4</issuer>
+    <issuer>Marina Capital 195</issuer>
     <ccy>DH</ccy>
-    <notional>49773520.72</notional>
-    <coupon>3.072</coupon>
-    <maturity>2034-01-05</maturity>
+    <notional>21678558.60</notional>
+    <coupon>4.398</coupon>
+    <maturity>2029-05-27</maturity>
     <hqla_eligible>Y</hqla_eligible>
     <encumbered>N</encumbered>
   </Instrument>
   <Instrument>
     <isin>AE1000000003</isin>
     <instrument_type>BOND</instrument_type>
-    <issuer>Al Noor Treasury 9</issuer>
+    <issuer>Crescent Markets 9</issuer>
     <ccy>US$</ccy>
-    <notional>34095521.12</notional>
-    <coupon>2.258</coupon>
-    <maturity>2036-04-06</maturity>
-    <hqla_eligible>N</hqla_eligible>
+    <notional>16434159.14</notional>
+    <coupon>3.975</coupon>
+    <maturity>2034-11-10</maturity>
+    <hqla_eligible>Y</hqla_eligible>
     <encumbered>Y</encumbered>
   </Instrument>
   <Instrument>
     <isin>AE1000000004</isin>
-    <instrument_type>SUKUK</instrument_type>
-    <issuer>Crescent Markets 11</issuer>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Sahara Liquidity 183</issuer>
     <ccy>USD</ccy>
-    <notional>26607764.80</notional>
-    <coupon>5.561</coupon>
-    <maturity>2031-08-19</maturity>
-    <hqla_eligible>N</hqla_eligible>
-    <encumbered />
+    <notional>38888018.52</notional>
+    <coupon>2.470</coupon>
+    <maturity>2032-05-02</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>N</encumbered>
   </Instrument>
   <Instrument>
     <isin>AE1000000005</isin>
     <instrument_type>BOND</instrument_type>
-    <issuer>Oasis Interbank 4</issuer>
-    <ccy>usd</ccy>
-    <notional>42371902.05</notional>
-    <coupon>2.352</coupon>
-    <maturity>2036-06-30</maturity>
+    <issuer>Zayed Trade House 182</issuer>
+    <ccy>US$</ccy>
+    <notional>43623092.99</notional>
+    <coupon>3.740</coupon>
+    <maturity>2033-07-04</maturity>
     <hqla_eligible>N</hqla_eligible>
     <encumbered>N</encumbered>
   </Instrument>
   <Instrument>
     <isin>AE1000000006</isin>
-    <instrument_type>SUKUK</instrument_type>
-    <issuer>Oasis Interbank 4</issuer>
-    <ccy>AED</ccy>
-    <notional>46649229.39</notional>
-    <coupon>4.455</coupon>
-    <maturity>2029-01-17</maturity>
-    <hqla_eligible>N</hqla_eligible>
-    <encumbered />
+    <instrument_type>BOND</instrument_type>
+    <issuer>Ras Al Khaimah FI 262</issuer>
+    <ccy>USD</ccy>
+    <notional>2599754.73</notional>
+    <coupon>4.699</coupon>
+    <maturity>2033-06-06</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>N</encumbered>
   </Instrument>
   <Instrument>
     <isin>AE1000000007</isin>
     <instrument_type>BOND</instrument_type>
-    <issuer>Crescent Markets 19</issuer>
-    <ccy>aed</ccy>
-    <notional>12434059.17</notional>
-    <coupon>4.512</coupon>
-    <maturity>2033-08-20</maturity>
+    <issuer>Emirates Pearl 176</issuer>
+    <ccy>US$</ccy>
+    <notional>6805796.74</notional>
+    <coupon>3.041</coupon>
+    <maturity>2031-05-01</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000008</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Oasis Interbank 256</issuer>
+    <ccy>USD</ccy>
+    <notional>43174801.50</notional>
+    <coupon>2.568</coupon>
+    <maturity>2027-04-21</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000009</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Al Noor Treasury 253</issuer>
+    <ccy>usd</ccy>
+    <notional>3707474.55</notional>
+    <coupon>3.256</coupon>
+    <maturity>2028-10-11</maturity>
     <hqla_eligible>Y</hqla_eligible>
+    <encumbered />
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000010</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Al Noor Treasury 137</issuer>
+    <ccy>US$</ccy>
+    <notional>31830200.20</notional>
+    <coupon>6.326</coupon>
+    <maturity>2032-07-20</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000011</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Barakah Funding 242</issuer>
+    <ccy>AED</ccy>
+    <notional>3044325.28</notional>
+    <coupon>6.394</coupon>
+    <maturity>2032-09-13</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000012</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Crescent Markets 9</issuer>
+    <ccy>USD</ccy>
+    <notional>27727764.46</notional>
+    <coupon>5.513</coupon>
+    <maturity>2036-04-17</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000013</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Dibba Clearing 127</issuer>
+    <ccy>AED</ccy>
+    <notional>19524932.80</notional>
+    <coupon>2.487</coupon>
+    <maturity>2034-06-24</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered />
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000014</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Emirates Pearl 273</issuer>
+    <ccy>US$</ccy>
+    <notional>35981114.62</notional>
+    <coupon>3.350</coupon>
+    <maturity>2032-05-17</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000015</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Al Noor Treasury 187</issuer>
+    <ccy>DH</ccy>
+    <notional>35737085.24</notional>
+    <coupon>3.049</coupon>
+    <maturity>2032-07-04</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000016</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Dibba Clearing 205</issuer>
+    <ccy>AED</ccy>
+    <notional>21404660.56</notional>
+    <coupon>4.597</coupon>
+    <maturity>2027-08-23</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000017</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Zayed Trade House 182</issuer>
+    <ccy>AED</ccy>
+    <notional>39762974.09</notional>
+    <coupon>3.382</coupon>
+    <maturity>2030-06-03</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000018</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Ras Al Khaimah FI 186</issuer>
+    <ccy>AED</ccy>
+    <notional>11074901.70</notional>
+    <coupon>2.407</coupon>
+    <maturity>2029-04-23</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000019</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Desert Falcon 28</issuer>
+    <ccy>aed</ccy>
+    <notional>27997364.76</notional>
+    <coupon>3.700</coupon>
+    <maturity>2028-10-23</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000020</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Zayed Trade House 212</issuer>
+    <ccy>usd</ccy>
+    <notional>49549257.02</notional>
+    <coupon>4.680</coupon>
+    <maturity>2035-05-09</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000021</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Barakah Funding 242</issuer>
+    <ccy>US$</ccy>
+    <notional>36042199.09</notional>
+    <coupon>2.462</coupon>
+    <maturity>2030-08-31</maturity>
+    <hqla_eligible>N</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000022</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Indigo Gulf Bank 257</issuer>
+    <ccy>US$</ccy>
+    <notional>29205339.73</notional>
+    <coupon>6.097</coupon>
+    <maturity>2035-01-06</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000023</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Emirates Pearl 200</issuer>
+    <ccy>USD</ccy>
+    <notional>13555741.99</notional>
+    <coupon>4.191</coupon>
+    <maturity>2029-04-13</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered />
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000024</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Marina Capital 116</issuer>
+    <ccy>USD</ccy>
+    <notional>48331882.61</notional>
+    <coupon>4.579</coupon>
+    <maturity>2032-06-24</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>Y</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000025</isin>
+    <instrument_type>BOND</instrument_type>
+    <issuer>Barakah Funding 146</issuer>
+    <ccy>AED</ccy>
+    <notional>33863577.22</notional>
+    <coupon>3.640</coupon>
+    <maturity>2030-09-17</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered />
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000026</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Zayed Trade House 206</issuer>
+    <ccy>DH</ccy>
+    <notional>7983631.05</notional>
+    <coupon>4.655</coupon>
+    <maturity>2028-07-23</maturity>
+    <hqla_eligible>Y</hqla_eligible>
+    <encumbered>N</encumbered>
+  </Instrument>
+  <Instrument>
+    <isin>AE1000000027</isin>
+    <instrument_type>SUKUK</instrument_type>
+    <issuer>Oasis Interbank 255</issuer>
+    <ccy>US$</ccy>
+    <notional>46517889.52</notional>
+    <coupon>4.795</coupon>
+    <maturity>2028-03-31</maturity>
+    <hqla_eligible>N</hqla_eligible>
     <encumbered>Y</encumbered>
   </Instrument>
 </Holdings>

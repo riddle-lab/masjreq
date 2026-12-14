@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-14T20:22:57Z",
+  "generated_at": "2026-12-14T20:23:11Z",
   "as_of": "2026-12-14T00:00:00Z",
   "seed": 42,
-  "profile": "smoke",
+  "profile": "full",
   "sizes": {
-    "history_days": 7,
-    "counterparties": 24,
-    "trades_per_day": 8,
-    "market_days": 7,
-    "gl_accounts": 40,
-    "applications": 12
+    "history_days": 75,
+    "counterparties": 280,
+    "trades_per_day": 45,
+    "market_days": 75,
+    "gl_accounts": 120,
+    "applications": 180
   },
   "systems": [
     {
