@@ -11,7 +11,21 @@ __pycache__/
 
 # Generated data (local lakehouse, exports, checkpoints, artifacts)
 # Anchored to the repo root so the /data console route stays tracked.
-/data/
+# WS-A commits sources/, docs/, and ground_truth/; ignore lake/runtime only.
+/data/**
+!/data/sources/
+!/data/sources/**
+!/data/docs/
+!/data/docs/**
+!/data/ground_truth/
+!/data/ground_truth/**
+!/data/kps/
+!/data/kps/**
+# Runtime-only under kps (uploads, indexes)
+/data/kps/documents/
+/data/kps/_index/
+/data/kps/config/
+/data/kps/versions/
 *.parquet
 *.parquet.crc
 

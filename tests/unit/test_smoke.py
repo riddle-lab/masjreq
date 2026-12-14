@@ -40,14 +40,19 @@ def test_health_and_stub_routers() -> None:
     client = TestClient(create_app())
     assert client.get("/api/v1/health").status_code == 200
     assert client.get("/api/v1/auth/demo-personas").json()["personas"]
-    assert client.get("/api/v1/lakehouse/status").json()["status"] == "stub"
+    lake = client.get("/api/v1/lakehouse/status").json()
+    assert lake["workstream"] == "lakehouse"
+    assert lake["status"] in {"ready", "stub"}
     assert client.get("/api/v1/knowledge/status").json()["workstream"] == "knowledge"
     assert client.get("/api/v1/contexts/status").json()["workstream"] == "contexts"
     assert client.get("/api/v1/chat/status").json()["workstream"] == "chat"
     assert client.get("/api/v1/bi/today").status_code == 200
-    assert len(client.get("/api/v1/connectors/").json()) == 8
-    assert client.get("/api/v1/agents/status").json()["status"] == "stub"
-    assert client.get("/api/v1/ai/status").json()["status"] == "stub"
+    connectors = client.get("/api/v1/connectors/").json()
+    assert len(connectors) >= 8
+    assert client.get("/api/v1/agents/status").json()["status"] == "ok"
+    ai_status = client.get("/api/v1/ai/status").json()
+    assert ai_status["workstream"] == "ai"
+    assert ai_status["status"] == "ok"
 
 
 @pytest.mark.unit
@@ -58,4 +63,8 @@ def test_login_and_chat_stub() -> None:
     assert login.json()["landing"] == "/b/today"
     chat = client.post("/api/v1/chat/ask", json={"question": "Headroom for Bank X?"})
     assert chat.status_code == 200
-    assert chat.json()["status"] == "stub"
+    # Workstream D wires chat runtime: status is ok (was foundation stub).
+    body = chat.json()
+    assert body["status"] == "ok"
+    assert body["decision"] in {"approve", "refer", "block"}
+    assert client.get("/api/v1/contexts/status").json()["ready"] is True

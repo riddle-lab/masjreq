@@ -1,0 +1,10 @@
+Funding Strategy Rules
+======================
+
+Owner: Money Market Desk | Doc: RULE-FUND-2026
+
+If AED surplus at maturity and LCR ≥ buffer: prefer overnight placement.
+
+If gap in 1W–1M bucket: borrow via MM or repo before FX swap funding unless cheaper all-in after limit check.
+
+FIBOR vs SOFR mix in curve files must be normalized before pricing.

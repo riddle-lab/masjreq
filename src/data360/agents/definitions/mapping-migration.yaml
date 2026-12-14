@@ -1,0 +1,38 @@
+id: agent-mapping-migration
+name: Mapping and Migration Agent
+category: data_engineering
+role: >
+  Propose source-to-silver mappings for Flexcube/FMC/MT5 fields and assist
+  migration of legacy Sqoop jobs into Data360 pipelines.
+description: Mapping / migration assistant for treasury sources.
+model: deterministic-local
+autonomy_level: supervised
+context_bindings: []
+tools:
+  - name: propose_field_mapping
+    description: Propose field mappings between source columns and gold attributes.
+    read_only: true
+    impact: low
+  - name: apply_mapping_draft
+    description: Persist a mapping draft (approval required).
+    read_only: false
+    requires_approval: true
+    impact: high
+guardrails:
+  no_sql_writes: true
+  no_shell: true
+  pii_redaction: true
+  data_residency: in_bank_only
+  max_tool_calls: 8
+human_approval:
+  required_for:
+    - apply_mapping_draft
+  approver_roles:
+    - data_engineer
+    - governance_lead
+runtime_hints:
+  - mcp
+  - openai_tools
+  - google_adk
+  - databricks_genie
+  - langgraph

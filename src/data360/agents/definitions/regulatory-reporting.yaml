@@ -1,0 +1,38 @@
+id: agent-regulatory-reporting
+name: Regulatory Reporting Agent
+category: treasury
+role: Assemble evidence packs for ALM / liquidity regulatory reports with lineage citations.
+description: Regulatory reporting co-pilot with audit-friendly evidence.
+model: deterministic-local
+autonomy_level: supervised
+context_bindings:
+  - CTX-FUNDING-LIQUIDITY-001
+  - CTX-FX-DAILY-PNL-001
+tools:
+  - name: get_report_pack
+    description: Fetch latest regulatory metrics and supporting DP versions.
+    read_only: true
+    impact: low
+  - name: publish_report_draft
+    description: Publish a report draft to the control library (approval required).
+    read_only: false
+    requires_approval: true
+    impact: high
+guardrails:
+  no_sql_writes: true
+  no_shell: true
+  pii_redaction: true
+  data_residency: in_bank_only
+  max_tool_calls: 6
+human_approval:
+  required_for:
+    - publish_report_draft
+  approver_roles:
+    - governance_lead
+    - risk_manager
+runtime_hints:
+  - mcp
+  - openai_tools
+  - google_adk
+  - databricks_genie
+  - langgraph

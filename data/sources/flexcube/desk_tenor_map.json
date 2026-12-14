@@ -1,0 +1,34 @@
+[
+  {
+    "desk_tenor": "ON",
+    "elcm_bucket": "0-1Y"
+  },
+  {
+    "desk_tenor": "1W",
+    "elcm_bucket": "0-1Y"
+  },
+  {
+    "desk_tenor": "1M",
+    "elcm_bucket": "0-1Y"
+  },
+  {
+    "desk_tenor": "3M",
+    "elcm_bucket": "0-1Y"
+  },
+  {
+    "desk_tenor": "6M",
+    "elcm_bucket": "0-1Y"
+  },
+  {
+    "desk_tenor": "1Y",
+    "elcm_bucket": "0-1Y"
+  },
+  {
+    "desk_tenor": "2Y",
+    "elcm_bucket": "1-5Y"
+  },
+  {
+    "desk_tenor": "5Y",
+    "elcm_bucket": "1-5Y"
+  }
+]
