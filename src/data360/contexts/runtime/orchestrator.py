@@ -7,16 +7,71 @@ import uuid
 from data360.config.settings import get_settings
 from data360.contexts.authz import is_authorized
 from data360.contexts.runtime.audit import write_audit
-from data360.contexts.runtime.evaluators import EVALUATORS, is_hero_shaped
+from data360.contexts.runtime.evaluators import (
+    EVALUATORS,
+    evaluate_ops_quarantine,
+    is_hero_shaped,
+    is_ops_question,
+)
 from data360.contexts.runtime.intent_classifier import classify
 from data360.contexts.runtime.llm import complete_followup
 from data360.contexts.store import get_context_store
 from data360.domain.chat import ChatAnswer, ChatRequest, ShowYourWork
+from data360.domain.ids import USE_CASE_CONTEXT, UseCaseId
 
 
 def ask(request: ChatRequest) -> ChatAnswer:
     settings = get_settings()
     store = get_context_store()
+
+    # Operational DQ/quarantine questions bypass use-case hero evaluators.
+    if is_ops_question(request.question) and not request.use_case_id:
+        result = evaluate_ops_quarantine(request.question)
+        ctx_id = str(result.get("context_id") or USE_CASE_CONTEXT[UseCaseId.CPTY_LIMIT])
+        intent_id = str(result.get("intent_id") or "INT-OPS-DQ-STATUS")
+        lineage_run_id = f"LIN-{uuid.uuid4().hex[:10].upper()}"
+        audit_id = write_audit(
+            {
+                "action": "chat_answer",
+                "context_id": ctx_id,
+                "intent_id": intent_id,
+                "persona": request.persona,
+                "question": request.question,
+                "decision": result.get("decision"),
+                "path": "ops_runtime",
+                "lineage_run_id": lineage_run_id,
+                "metrics": [m.model_dump() for m in result.get("metrics", [])],
+            }
+        )
+        show = ShowYourWork(
+            context_id=ctx_id,
+            intent_id=intent_id,
+            kp_ids=list(result.get("kp_ids", [])),
+            dp_ids=list(result.get("dp_ids", [])),
+            bindings=list(result.get("bindings", [])),
+            query_description=str(result.get("query_description", "")),
+            lineage=[str(x) for x in result.get("lineage", [])],
+            audit_id=audit_id,
+            as_of=str(result.get("as_of") or settings.demo_as_of),
+            approval_required=False,
+        )
+        return ChatAnswer(
+            decision=result.get("decision"),
+            summary=result["summary"],
+            context_id=ctx_id,
+            intent_id=intent_id,
+            kp_ids=list(result.get("kp_ids", [])),
+            dp_ids=list(result.get("dp_ids", [])),
+            metrics=list(result.get("metrics", [])),
+            evidence=list(result.get("evidence", [])),
+            bi=list(result.get("bi", [])),
+            show_your_work=show,
+            lineage_run_id=lineage_run_id,
+            audit_id=audit_id,
+            status="ok",
+            detail={"path": "ops_runtime", "hybrid": "bi+context"},
+        )
+
     classified = classify(
         request.question,
         use_case_id=request.use_case_id,

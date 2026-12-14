@@ -26,10 +26,209 @@ def _ratio(value: Decimal | str) -> str:
     return f"{Decimal(str(value)):.4f}"
 
 
+def is_ops_question(question: str) -> bool:
+    """Operational / engineering questions about pipelines, DQ, quarantine."""
+    q = question.lower()
+    return bool(
+        re.search(
+            r"quarantine|data\s*quality|\bdq\b|medallion|pipeline\s*run|"
+            r"rows?\s+(were\s+)?quarantined|silver\s+rejects?",
+            q,
+        )
+    )
+
+
+def is_policy_question(question: str) -> bool:
+    """Business-policy questions (thresholds/bands) rather than live exposure."""
+    q = question.lower()
+    return bool(
+        re.search(
+            r"utilization\s+band|refer\s+band|approve\s*/?\s*refer\s*/?\s*block|"
+            r"(threshold|band).*(refer|approve|block)|(refer|approve|block).*(threshold|band|policy)|"
+            r"under\s+counterparty\s+limit\s+policy|policy\s+.*(utilization|refer)",
+            q,
+        )
+    )
+
+
+def evaluate_ops_quarantine(question: str) -> dict[str, Any]:
+    """Answer operational DQ/quarantine questions from the last lakehouse run."""
+    _ = question
+    from data360.lakehouse.quality import QualityService
+    from data360.lakehouse.runner import last_run
+    from data360.lakehouse.store import DeltaLiteStore
+
+    run = last_run()
+    scorecard = QualityService(DeltaLiteStore()).scorecard()
+    quarantined = 0
+    dq_score = None
+    run_id = None
+    if run is not None:
+        run_id = run.run_id
+        silver = (run.layers or {}).get("silver")
+        if silver is not None:
+            quarantined = int(getattr(silver, "quarantined", 0) or 0)
+            dq_score = getattr(silver, "dq_score", None)
+    if quarantined == 0 and scorecard.quarantine_counts:
+        quarantined = int(sum(scorecard.quarantine_counts.values()))
+    if dq_score is None:
+        dq_score = scorecard.overall_score
+
+    summary = (
+        f"Last silver DQ run quarantined {quarantined} rows "
+        f"(overall DQ score {dq_score:.4f}). "
+        "Duplicate FX swap bookings and invalid currency pairs are held in "
+        "quarantine/silver_rejects rather than silently passed to Gold."
+    )
+    return {
+        "decision": None,
+        "summary": summary,
+        "metrics": [
+            MetricValue(
+                id="quarantine_rows",
+                label="Quarantined rows",
+                value=str(quarantined),
+                unit="count",
+                as_of=DEMO_AS_OF,
+            ),
+            MetricValue(
+                id="dq_score",
+                label="Silver DQ score",
+                value=f"{float(dq_score):.4f}",
+                unit="ratio",
+                as_of=DEMO_AS_OF,
+            ),
+        ],
+        "evidence": [
+            Evidence(
+                kind="query",
+                ref="lakehouse.quarantine",
+                snippet=f"silver_rejects row_count={quarantined}; run_id={run_id or 'n/a'}",
+            ),
+            Evidence(
+                kind="lineage",
+                ref="medallion.silver",
+                snippet="Bronze→Silver DQ gates write rejects to quarantine before Gold publish",
+            ),
+            Evidence(
+                kind="rule",
+                ref="DQ-SIL-TRD-001",
+                snippet="Trade booking_key uniqueness — hero duplicate FX swap quarantined",
+            ),
+        ],
+        "bi": [
+            BiPayload(
+                kind="table",
+                title="Medallion DQ snapshot",
+                columns=["Metric", "Value"],
+                rows=[
+                    ["Quarantined rows", str(quarantined)],
+                    ["DQ score", f"{float(dq_score):.4f}"],
+                    ["Last run", run_id or "n/a"],
+                ],
+            )
+        ],
+        "kp_ids": [],
+        "dp_ids": ["DP-TRADE-POSITIONS"],
+        "query_description": "SELECT count(*) FROM quarantine.silver_rejects (last run)",
+        "lineage": [
+            "sources → bronze → silver DQ → quarantine.silver_rejects",
+            f"run_id={run_id}" if run_id else "run_id=unknown",
+        ],
+        "as_of": DEMO_AS_OF,
+        "approval_required": False,
+        "approval_reason": None,
+        "bindings": [],
+        "intent_id": "INT-OPS-DQ-STATUS",
+        "context_id": "CTX-CPTY-LIMIT-001",
+    }
+
+
+def evaluate_policy_band(question: str) -> dict[str, Any]:
+    """Answer counterparty-limit policy band questions from KP rules."""
+    _ = question
+    summary = (
+        "Per KP-CPTY-LIMIT-HEADROOM / Counterparty Limit Framework v2: "
+        "utilization < 80% → Approve; 80-100% → Refer; >100% → Block "
+        "(unless an approved temporary excess exception applies). "
+        "The DXB desk note 85% threshold is a known conflict and must not win."
+    )
+    return {
+        "decision": "refer",
+        "summary": summary,
+        "metrics": [
+            MetricValue(
+                id="approve_band_max",
+                label="Approve band max (exclusive)",
+                value="0.8000",
+                unit="ratio",
+                as_of=DEMO_AS_OF,
+            ),
+            MetricValue(
+                id="refer_band_max",
+                label="Refer band max (inclusive)",
+                value="1.0000",
+                unit="ratio",
+                as_of=DEMO_AS_OF,
+            ),
+        ],
+        "evidence": [
+            Evidence(
+                kind="rule",
+                ref="R-UTIL-APPROVE",
+                snippet="Utilization < 80% → Approve",
+            ),
+            Evidence(
+                kind="rule",
+                ref="R-UTIL-REFER",
+                snippet="Utilization in [80%, 100%] → Refer to credit officer",
+            ),
+            Evidence(
+                kind="rule",
+                ref="R-UTIL-BLOCK",
+                snippet="Utilization > 100% → Block unless approved exception",
+            ),
+            Evidence(
+                kind="document",
+                ref="KP-CPTY-LIMIT-HEADROOM",
+                snippet="Enterprise framework v2 overrides desk note 85% conflict",
+            ),
+        ],
+        "bi": [
+            BiPayload(
+                kind="table",
+                title="Limit utilization decision matrix",
+                columns=["Band", "Decision"],
+                rows=[
+                    ["< 80%", "Approve"],
+                    ["80%-100%", "Refer"],
+                    ["> 100%", "Block (exception path)"],
+                ],
+            )
+        ],
+        "kp_ids": ["KP-CPTY-LIMIT-HEADROOM", "KP-CPTY-EXCEPTION-TEMP-EXCESS"],
+        "dp_ids": ["DP-LIMIT-MASTER"],
+        "query_description": "Knowledge-only — KP decision matrix (no gold row query)",
+        "lineage": [
+            "data/docs/policies/counterparty_limit_framework_v2.txt",
+            "KP-CPTY-LIMIT-HEADROOM",
+        ],
+        "as_of": DEMO_AS_OF,
+        "approval_required": False,
+        "approval_reason": None,
+        "bindings": ["B-UTIL"],
+        "intent_id": "INT-PREDEAL-LIMIT-CHECK",
+        "context_id": "CTX-CPTY-LIMIT-001",
+    }
+
+
 def evaluate_cpty_limit(question: str) -> dict[str, Any]:
+    q = question.lower()
+    if is_policy_question(question):
+        return evaluate_policy_band(question)
+
     cpty_id = resolve_counterparty(question) or "CPTY-BANKX-001"
     # Prefer Bank X when question mentions USD 10M / FX swap without name
-    q = question.lower()
     if "bank y" in q:
         cpty_id = "CPTY-BANKY-002"
     elif any(k in q for k in ("10m", "10 m", "10000000", "fx swap", "headroom")):
