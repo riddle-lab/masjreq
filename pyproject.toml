@@ -22,6 +22,7 @@ dev = [
     "pytest>=8.2",
     "ruff>=0.6",
     "httpx>=0.27",
+    "python-pptx>=1.0.2",
 ]
 dashboard = [
     "streamlit>=1.40",
@@ -73,6 +74,8 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 "tests/unit/knowledge/*.py" = ["E501"]
 # FastAPI UploadFile idiom.
 "src/data360/api/routers/knowledge.py" = ["B008"]
+# Demo PPT builder: long slide copy and layout calls are intentional.
+"docs/demo/build_business_deck.py" = ["E501", "SIM105", "SIM108", "RUF001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
