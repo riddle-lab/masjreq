@@ -1,35 +1,28 @@
-/** Session cookie shared by the console middleware, server actions, and the FastAPI backend. */
-
 import { BUSINESS_PERSONA_IDS, isBusinessPersonaId } from "@/lib/personas";
 
-export const SESSION_COOKIE = "qc_session";
+export const SESSION_COOKIE = "d360_session";
 
-export const DEV_AUTH_SECRET = "quickcart-dev-secret-change-me";
+export const DEV_AUTH_SECRET = "data360-dev-secret-change-me";
 
-/** Secret used to verify the HS256 session JWT issued by FastAPI (must match its `auth_secret`). */
 export function authSecret(): string {
-  return process.env.AUTH_SECRET || process.env.QUICKCART_AUTH_SECRET || DEV_AUTH_SECRET;
+  return process.env.AUTH_SECRET || process.env.DATA360_AUTH_SECRET || DEV_AUTH_SECRET;
 }
 
-/** FastAPI base URL for server-side calls (server actions, middleware-adjacent code). */
 export function serverApiBase(): string {
   return (
-    process.env.QUICKCART_API_BASE ||
+    process.env.DATA360_API_BASE ||
     process.env.NEXT_PUBLIC_API_BASE ||
     "http://localhost:8000"
   ).replace(/\/$/, "");
 }
 
-/** Claims carried by the session JWT (the JWT itself stays opaque to client code). */
 export type SessionClaims = {
   sub: string;
   sid: string;
   persona: string;
-  /** 1 once the user has finished onboarding. */
   onb: number;
 };
 
-/** Personas that use the business experience (the rest are ops/admin). */
 export const BUSINESS_PERSONAS: ReadonlySet<string> = BUSINESS_PERSONA_IDS;
 
 export function isBusinessPersona(persona: string | undefined | null): boolean {
@@ -37,4 +30,5 @@ export function isBusinessPersona(persona: string | undefined | null): boolean {
 }
 
 export const BUSINESS_HOME = "/b/today";
-export const BUSINESS_WELCOME = "/b/welcome";
+export const ENGINEERING_HOME = "/e/overview";
+export const BUSINESS_WELCOME = "/b/today";

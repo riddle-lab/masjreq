@@ -1,21 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { apiGetJson, type ApiState } from "./api";
-import { useDataMode } from "./data-mode";
-import { demoPayload } from "./demo-payload";
 
-/**
- * Poll a GET endpoint. Success is mode "live". A later failure keeps the last
- * payload as "stale". The first failure is "offline" with data null.
- * Mode "demo" is only the header toggle: it returns a bundled fixture and
- * does not call the network.
- */
+/** Poll a GET endpoint. Foundation helper without demo-mode toggle. */
 export function useApiData<T>(
   path: string | null,
   refreshMs?: number,
 ): ApiState<T> & { reload: () => void; tick: number } {
-  const { source } = useDataMode();
   const [state, setState] = useState<ApiState<T>>({
     mode: "offline",
     data: null,
@@ -25,53 +17,40 @@ export function useApiData<T>(
   const [tick, setTick] = useState(0);
   const inFlight = useRef(false);
 
+  const reload = useCallback(() => setTick((value) => value + 1), []);
+
   useEffect(() => {
-    if (source === "demo") return;
+    if (!path) return;
     let cancelled = false;
     const run = async () => {
-      if (cancelled || path === null || inFlight.current) return;
+      if (inFlight.current) return;
       inFlight.current = true;
       try {
         const data = await apiGetJson<T>(path);
-        if (!cancelled) {
-          setState({ mode: "live", data, error: null, lastUpdated: new Date() });
-        }
+        if (cancelled) return;
+        setState({ mode: "live", data, error: null, lastUpdated: new Date() });
       } catch (err) {
-        if (!cancelled) {
-          const error = err instanceof Error ? err.message : "API unreachable";
-          setState((previous) =>
-            previous.mode === "live" || previous.mode === "stale"
-              ? { ...previous, mode: "stale", error }
-              : { mode: "offline", data: null, error, lastUpdated: null },
-          );
-        }
+        if (cancelled) return;
+        setState((prev) => ({
+          mode: prev.data ? "stale" : "offline",
+          data: prev.data,
+          error: err instanceof Error ? err.message : "request failed",
+          lastUpdated: prev.lastUpdated,
+        }));
       } finally {
         inFlight.current = false;
       }
     };
     void run();
-    if (!refreshMs || refreshMs <= 0) return;
-    const id = setInterval(() => void run(), refreshMs);
+    if (!refreshMs) return () => {
+      cancelled = true;
+    };
+    const id = window.setInterval(() => void run(), refreshMs);
     return () => {
       cancelled = true;
-      clearInterval(id);
+      window.clearInterval(id);
     };
-  }, [path, refreshMs, tick, source]);
+  }, [path, refreshMs, tick]);
 
-  if (source === "demo") {
-    if (path === null) {
-      return { mode: "demo", data: null, error: null, lastUpdated: null, reload: () => {}, tick: 0 };
-    }
-    const fixture = demoPayload(path);
-    return {
-      mode: "demo",
-      data: fixture === undefined ? null : (fixture as T),
-      error: fixture === undefined ? "No demo fixture for this endpoint." : null,
-      lastUpdated: null,
-      reload: () => {},
-      tick: 0,
-    };
-  }
-
-  return { ...state, reload: () => setTick((t) => t + 1), tick };
+  return { ...state, reload, tick };
 }

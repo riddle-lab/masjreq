@@ -1,0 +1,28 @@
+"""Stable identifiers for use cases and demo seeds."""
+
+from enum import StrEnum
+
+DEMO_AS_OF = "2026-12-14T00:00:00Z"
+DEMO_SEED = 42
+
+
+class UseCaseId(StrEnum):
+    CPTY_LIMIT = "UC-CPTY-LIMIT"
+    CREDIT_DECISION = "UC-CREDIT-DECISION"
+    FUNDING_LIQUIDITY = "UC-FUNDING-LIQUIDITY"
+    FX_DAILY_PNL = "UC-FX-DAILY-PNL"
+
+
+USE_CASE_CONTEXT: dict[UseCaseId, str] = {
+    UseCaseId.CPTY_LIMIT: "CTX-CPTY-LIMIT-001",
+    UseCaseId.CREDIT_DECISION: "CTX-CREDIT-DECISION-001",
+    UseCaseId.FUNDING_LIQUIDITY: "CTX-FUNDING-LIQUIDITY-001",
+    UseCaseId.FX_DAILY_PNL: "CTX-FX-DAILY-PNL-001",
+}
+
+GOLDEN_COUNTERPARTIES: dict[str, list[str]] = {
+    "CPTY-BANKX-001": ["CUST_8821", "BX_DXB", "BNKX"],
+    "CPTY-BANKY-002": ["CUST_9910", "BANK_Y"],
+    "CPTY-CORP-ACME-010": ["CUST_4402", "ACME_LLC"],
+    "CUST-RET-5501": ["CUST_5501"],
+}

@@ -1,8 +1,8 @@
 {
-  "name": "quickcart-console",
+  "name": "data360-console",
   "version": "0.1.0",
   "private": true,
-  "description": "QuickCart Intelligence Platform — showcase operations console (Next.js)",
+  "description": "Data360 Mashreq RFP demo console (Next.js)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

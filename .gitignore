@@ -38,3 +38,8 @@ scripts/aws_demo/.state.env
 scripts/aws_demo/.state.env.destroyed.*
 scripts/aws_demo/.secrets/
 .vercel
+
+# Data360 demo runtime
+.demo_api.pid
+.demo_ui.pid
+data/.demo_seeded

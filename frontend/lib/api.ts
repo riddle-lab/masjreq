@@ -1,13 +1,10 @@
-// Fetch helpers for the QuickCart API.
-//
-// Mode semantics (surfaced in the UI, never hidden):
-//   "live"    — the API answered and the payload is real
-//   "stale"   — a later poll failed; the last live payload is still on screen
-//   "offline" — the API has not answered yet, or the first request failed
-//   "demo"    — the header toggle is Demo; the payload is a bundled fixture
+/** Fetch helpers for the Data360 API. */
 
 export const API_BASE: string =
   process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
+
+/** Same-origin proxy path (see next.config rewrites). */
+export const API_PROXY_PREFIX = "/d360-api";
 
 export type ApiMode = "live" | "stale" | "offline" | "demo";
 
@@ -60,22 +57,22 @@ export async function apiPostJson<T>(
       `${API_BASE}${path}`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(body),
         cache: "no-store",
       },
       DEFAULT_TIMEOUT_MS,
     );
-  } catch {
-    return { ok: false, status: 0, detail: "API unreachable" };
+  } catch (err) {
+    return { ok: false, status: 0, detail: err instanceof Error ? err.message : "network error" };
   }
   if (!res.ok) {
     let detail = `HTTP ${res.status}`;
     try {
-      const bodyJson = (await res.json()) as { detail?: string };
-      if (bodyJson.detail) detail = bodyJson.detail;
+      const payload = (await res.json()) as { detail?: string };
+      if (payload.detail) detail = payload.detail;
     } catch {
-      // non-JSON error body; keep the status-based detail
+      /* ignore */
     }
     return { ok: false, status: res.status, detail };
   }

@@ -34,7 +34,7 @@ export const DEFAULT_PREFS: Prefs = {
   compactNav: false,
 };
 
-const STORAGE_KEY = "qc_prefs_v1";
+const STORAGE_KEY = "d360_prefs_v1";
 
 export const TEAM_LENS_OPTIONS: { value: TeamLens; label: string }[] = [
   { value: "ops", label: "Ops" },

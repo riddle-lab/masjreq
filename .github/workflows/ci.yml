@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, "cursor/**"]
   pull_request:
     branches: [main]
 
@@ -20,20 +20,13 @@ jobs:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
 
-      # PySpark 4.2 runs on Java 17 (kit/05 §4.5 version discipline).
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
       - name: Install dependencies
-        run: uv sync --all-groups
+        run: uv sync --group dev
 
       - name: Ruff lint
         run: uv run ruff check .
 
-      - name: Pytest (unit always; integration skips without services)
+      - name: Pytest
         run: uv run pytest -q
 
       - name: Frontend typecheck + unit tests

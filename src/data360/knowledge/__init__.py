@@ -1,0 +1,1 @@
+"""Workstream package (foundation stub)."""

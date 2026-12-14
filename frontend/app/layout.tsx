@@ -4,17 +4,15 @@ import { GeistMono } from "geist/font/mono";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
-import { PrefsProvider } from "@/lib/prefs";
-import "@bible-strong/avatar-react/styles.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "QuickCart",
-    template: "%s — QuickCart",
+    default: "Data360",
+    template: "%s — Data360",
   },
   description:
-    "Local-first quick-commerce intelligence console: lakehouse, ML, RAG, and a bounded agent.",
+    "Data360 Mashreq treasury RFP demo — lakehouse, knowledge products, and context chat.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -26,12 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-screen font-sans">
         <ThemeProvider>
-          <PrefsProvider>
-            <TooltipProvider delay={200}>
-              {children}
-              <Toaster richColors position="bottom-right" />
-            </TooltipProvider>
-          </PrefsProvider>
+          <TooltipProvider delay={200}>
+            {children}
+            <Toaster richColors position="bottom-right" />
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

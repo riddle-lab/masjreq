@@ -1,0 +1,16 @@
+-- Data360 foundation schemas (empty shells for workstreams).
+CREATE SCHEMA IF NOT EXISTS data360_meta;
+CREATE SCHEMA IF NOT EXISTS data360_identity;
+CREATE SCHEMA IF NOT EXISTS data360_lake;
+CREATE SCHEMA IF NOT EXISTS data360_knowledge;
+CREATE SCHEMA IF NOT EXISTS data360_context;
+CREATE SCHEMA IF NOT EXISTS data360_lineage;
+CREATE SCHEMA IF NOT EXISTS data360_connectors;
+CREATE SCHEMA IF NOT EXISTS data360_agents;
+
+CREATE TABLE IF NOT EXISTS data360_meta.demo_seed (
+    id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+    seed INT NOT NULL,
+    as_of TIMESTAMPTZ NOT NULL,
+    applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
