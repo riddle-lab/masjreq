@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { API_BASE, apiPostJson } from "@/lib/api";
+import { apiPostJson, toClientApiUrl } from "@/lib/api";
 import { useApiData } from "@/lib/use-api";
 import { PageHeader, SectionTitle } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -94,7 +94,7 @@ export function PipelineConsole() {
         return;
       }
 
-      const response = await fetch(`${API_BASE}/api/v1/lakehouse/run/stream`, {
+      const response = await fetch(toClientApiUrl("/api/v1/lakehouse/run/stream"), {
         method: "POST",
         headers: {
           Accept: "text/event-stream",

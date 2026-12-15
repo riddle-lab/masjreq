@@ -4,7 +4,7 @@
   "private": true,
   "description": "Data360 Mashreq RFP demo console (Next.js)",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
