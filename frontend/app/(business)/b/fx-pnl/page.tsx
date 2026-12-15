@@ -10,9 +10,11 @@ import {
   DecisionCard,
   FilterBar,
   MetricStat,
+  ProblemResultStrip,
   SimpleBarChart,
   WaterfallChart,
   downloadCsv,
+  problemStripForUseCase,
 } from "@/components/business";
 import type { UseCaseDashboard } from "@/components/business";
 import { useApiData } from "@/lib/use-api";
@@ -25,6 +27,7 @@ export default function FxPnlPage() {
   if (!data && mode === "offline" && !error) return <BiLoading />;
   if (!data) return <BiError message={error ?? "No FX PnL payload"} />;
 
+  const strip = problemStripForUseCase("UC-FX-DAILY-PNL");
   const explain = data.cards.explain_move as {
     title: string;
     question: string;
@@ -56,6 +59,8 @@ export default function FxPnlPage() {
         />
       }
     >
+      {strip ? <ProblemResultStrip items={[strip]} compact /> : null}
+
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {data.metrics.map((m) => (
           <Card key={m.id} size="sm">

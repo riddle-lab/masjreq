@@ -9,6 +9,7 @@ export * from "./format";
 export * from "./kpi-tile";
 export * from "./loading";
 export * from "./page-frame";
+export * from "./problem-result-strip";
 export * from "./status-pill";
 export * from "./trust-badges";
 export * from "./types";

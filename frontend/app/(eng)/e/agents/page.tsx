@@ -145,6 +145,56 @@ export default function AgentsPage() {
         </p>
       ) : null}
 
+      <div className="rounded-xl border border-foreground/10 bg-card p-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="max-w-2xl">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              Hero orchestration
+            </p>
+            <p className="mt-1 text-[13px] font-medium">
+              New USD 10M FX swap with Bank X — is there limit headroom?
+            </p>
+            <p className="mt-1 text-[12px] text-muted-foreground">
+              Runs the existing A2A orchestrator across portable treasury agents (limits · liquidity ·
+              market data roles). No new agents — same YAML configs, MCP allow-lists, and residency
+              guardrails.
+            </p>
+          </div>
+          <Button
+            size="sm"
+            disabled={busy}
+            onClick={() => {
+              setPrompt(
+                "New USD 10M FX swap with Bank X — is there limit headroom?",
+              );
+              void invoke(true);
+            }}
+          >
+            {busy ? "Running…" : "Orchestrate hero question"}
+          </Button>
+        </div>
+        {result ? (
+          <div className="mt-3 rounded-lg bg-muted/40 p-3 text-[12px] ring-1 ring-foreground/10">
+            <p className="font-medium">
+              {result.status} · {result.summary}
+            </p>
+            {result.handoffs?.length ? (
+              <p className="mt-1 text-muted-foreground">
+                Handoffs: {result.handoffs.join(" → ")}
+              </p>
+            ) : null}
+            <ul className="mt-2 max-h-40 space-y-1 overflow-auto font-mono text-[11px]">
+              {result.trace.map((t) => (
+                <li key={`${t.step}-${t.agent_id}-${t.action}`}>
+                  {t.step}. {t.agent_id} · {t.action}
+                  {t.detail ? ` — ${t.detail}` : ""}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+
       <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
         <aside className="space-y-4">
           <div>

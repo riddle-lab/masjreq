@@ -8,6 +8,7 @@ import {
   BiPageFrame,
   HeadlineStrip,
   KpiTile,
+  ProblemResultStrip,
   TrendLineChart,
 } from "@/components/business";
 import type { TodayDashboard } from "@/components/business";
@@ -34,6 +35,8 @@ export default function TodayPage() {
       trust={data.trust}
       freshness={data.freshness}
     >
+      <ProblemResultStrip />
+
       <HeadlineStrip metrics={data.headline_metrics} />
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">

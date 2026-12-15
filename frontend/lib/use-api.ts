@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { apiGetJson, type ApiState } from "./api";
 
 /** Poll a GET endpoint. Foundation helper without demo-mode toggle. */
@@ -15,16 +15,19 @@ export function useApiData<T>(
     lastUpdated: null,
   });
   const [tick, setTick] = useState(0);
-  const inFlight = useRef(false);
 
   const reload = useCallback(() => setTick((value) => value + 1), []);
 
   useEffect(() => {
     if (!path) return;
+
+    // Per-effect flags (not a shared ref) so React StrictMode remounts still fetch.
     let cancelled = false;
+    let busy = false;
+
     const run = async () => {
-      if (inFlight.current) return;
-      inFlight.current = true;
+      if (busy || cancelled) return;
+      busy = true;
       try {
         const data = await apiGetJson<T>(path);
         if (cancelled) return;
@@ -38,13 +41,18 @@ export function useApiData<T>(
           lastUpdated: prev.lastUpdated,
         }));
       } finally {
-        inFlight.current = false;
+        busy = false;
       }
     };
+
     void run();
-    if (!refreshMs) return () => {
-      cancelled = true;
-    };
+
+    if (!refreshMs) {
+      return () => {
+        cancelled = true;
+      };
+    }
+
     const id = window.setInterval(() => void run(), refreshMs);
     return () => {
       cancelled = true;

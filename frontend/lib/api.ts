@@ -15,7 +15,19 @@ export interface ApiState<T> {
   lastUpdated: Date | null;
 }
 
-const DEFAULT_TIMEOUT_MS = 60_000;
+const DEFAULT_TIMEOUT_MS = 15_000;
+
+/**
+ * Map backend paths onto the Next.js same-origin rewrite.
+ * Avoids cross-origin browser calls to :8000 (CORS / localhost vs 127.0.0.1).
+ */
+export function toClientApiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  if (path.startsWith(API_PROXY_PREFIX)) return path;
+  if (path.startsWith("/api/")) return `${API_PROXY_PREFIX}${path.slice("/api".length)}`;
+  if (path.startsWith("/v1/")) return `${API_PROXY_PREFIX}${path}`;
+  return path.startsWith("/") ? `${API_PROXY_PREFIX}${path}` : `${API_PROXY_PREFIX}/${path}`;
+}
 
 async function fetchWithTimeout(
   url: string,
@@ -33,7 +45,7 @@ async function fetchWithTimeout(
 
 export async function apiGetJson<T>(path: string): Promise<T> {
   const res = await fetchWithTimeout(
-    `${API_BASE}${path}`,
+    toClientApiUrl(path),
     { headers: { Accept: "application/json" }, cache: "no-store" },
     DEFAULT_TIMEOUT_MS,
   );
@@ -70,7 +82,7 @@ async function apiSendJson<T>(
   let res: Response;
   try {
     res = await fetchWithTimeout(
-      `${API_BASE}${path}`,
+      toClientApiUrl(path),
       {
         method,
         headers: { Accept: "application/json", "Content-Type": "application/json" },

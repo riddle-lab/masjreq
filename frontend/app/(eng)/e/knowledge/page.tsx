@@ -6,7 +6,7 @@ import { PageHeader, SectionTitle } from "@/components/page-header";
 import { ConnectorBadges } from "@/components/eng/connector-badges";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { apiGetJson, apiPostJson, API_BASE } from "@/lib/api";
+import { apiGetJson, apiPostJson, API_BASE, toClientApiUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 type TabId = "create" | "review" | "catalog" | "conflicts" | "config";
@@ -134,10 +134,12 @@ export default function KnowledgePage() {
     const data = await apiGetJson<{ items: KpSummary[] }>("/api/v1/knowledge/kps");
     setKps(data.items);
     if (!selectedId && data.items.length) {
+      // Demo path: open the unapproved desk-limit note so Approve vs enterprise band is visible.
+      const deskNote = data.items.find((k) => k.id === "KP-CPTY-DESK-LIMIT-NOTE");
       const pending = data.items.find((k) =>
-        ["ready_for_review", "in_review", "extracted"].includes(k.status),
+        ["ready_for_review", "in_review", "extracted", "draft"].includes(k.status),
       );
-      setSelectedId(pending?.id ?? data.items[0].id);
+      setSelectedId(deskNote?.id ?? pending?.id ?? data.items[0].id);
     }
   }, [selectedId]);
 
@@ -242,7 +244,7 @@ export default function KnowledgePage() {
     form.append("file", file);
     form.append("uploaded_by", "governance_lead");
     try {
-      const res = await fetch(`${API_BASE}/api/v1/knowledge/documents`, {
+      const res = await fetch(toClientApiUrl("/api/v1/knowledge/documents"), {
         method: "POST",
         body: form,
       });

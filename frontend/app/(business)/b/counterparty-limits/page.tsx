@@ -11,8 +11,10 @@ import {
   FilterBar,
   GroupedBarChart,
   MetricStat,
+  ProblemResultStrip,
   TrendAreaChart,
   downloadCsv,
+  problemStripForUseCase,
 } from "@/components/business";
 import type { UseCaseDashboard } from "@/components/business";
 import { useApiData } from "@/lib/use-api";
@@ -25,6 +27,7 @@ export default function CounterpartyLimitsPage() {
   if (!data && mode === "offline" && !error) return <BiLoading />;
   if (!data) return <BiError message={error ?? "No counterparty payload"} />;
 
+  const strip = problemStripForUseCase("UC-CPTY-LIMIT");
   const precheck = data.cards.precheck as {
     title: string;
     question: string;
@@ -61,6 +64,8 @@ export default function CounterpartyLimitsPage() {
         />
       }
     >
+      {strip ? <ProblemResultStrip items={[strip]} compact /> : null}
+
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {data.metrics.map((m) => (
           <Card key={m.id} size="sm">
