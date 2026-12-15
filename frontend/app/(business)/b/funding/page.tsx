@@ -11,7 +11,9 @@ import {
   FilterBar,
   GroupedBarChart,
   MetricStat,
+  ProblemResultStrip,
   downloadCsv,
+  problemStripForUseCase,
 } from "@/components/business";
 import type { UseCaseDashboard } from "@/components/business";
 import { useApiData } from "@/lib/use-api";
@@ -24,6 +26,7 @@ export default function FundingPage() {
   if (!data && mode === "offline" && !error) return <BiLoading />;
   if (!data) return <BiError message={error ?? "No funding payload"} />;
 
+  const strip = problemStripForUseCase("UC-FUNDING-LIQUIDITY");
   const placement = data.cards.placement as {
     title: string;
     question: string;
@@ -54,6 +57,8 @@ export default function FundingPage() {
         />
       }
     >
+      {strip ? <ProblemResultStrip items={[strip]} compact /> : null}
+
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {data.metrics.map((m) => (
           <Card key={m.id} size="sm">

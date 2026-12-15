@@ -1,7 +1,7 @@
 "use client";
 
-import { useParams } from "next/navigation";
-import { useMemo, useState, type ReactNode } from "react";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { PageHeader, SectionTitle } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -52,8 +52,16 @@ type Validation = { ok: boolean; errors: string[]; warnings: string[] };
 
 const STEPS = ["DEFINE", "SELECT", "BIND", "DERIVE", "VALIDATE", "REVIEW", "PUBLISH"] as const;
 
+function initialStep(raw: string | null): (typeof STEPS)[number] {
+  if (raw && (STEPS as readonly string[]).includes(raw)) {
+    return raw as (typeof STEPS)[number];
+  }
+  return "REVIEW";
+}
+
 export default function ContextDetailPage() {
   const params = useParams<{ ctxId: string }>();
+  const searchParams = useSearchParams();
   const ctxId = params.ctxId;
   const { data: ctx, error, reload } = useApiData<Ctx>(
     ctxId ? `/api/v1/contexts/${ctxId}` : null,
@@ -61,7 +69,12 @@ export default function ContextDetailPage() {
   const { data: graph } = useApiData<GraphView>(
     ctxId ? `/api/v1/contexts/${ctxId}/graph` : null,
   );
-  const [step, setStep] = useState<(typeof STEPS)[number]>("REVIEW");
+  const [step, setStep] = useState<(typeof STEPS)[number]>(() =>
+    initialStep(searchParams.get("step")),
+  );
+  useEffect(() => {
+    setStep(initialStep(searchParams.get("step")));
+  }, [searchParams]);
   const [validation, setValidation] = useState<Validation | null>(null);
   const [formulaExpr, setFormulaExpr] = useState(
     "limit_aed - (mtm_aed + pfe_aed - collateral_aed)",

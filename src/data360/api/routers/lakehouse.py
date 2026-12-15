@@ -30,6 +30,7 @@ from data360.lakehouse.runner import (
     load_pipeline_definition,
     run_pipeline,
 )
+from data360.lakehouse.source_landscape import load_source_landscape
 from data360.lakehouse.store import DeltaLiteStore
 
 router = APIRouter()
@@ -239,3 +240,9 @@ def quality() -> dict[str, Any]:
 @router.get("/quarantine")
 def quarantine(limit: int = Query(default=100, ge=1, le=500)) -> list[dict[str, Any]]:
     return QualityService(DeltaLiteStore()).list_quarantine(limit=limit)
+
+
+@router.get("/source-defects")
+def source_defects() -> dict[str, Any]:
+    """Committed MANIFEST landscape (messy sources + injected defects) for the demo."""
+    return load_source_landscape()

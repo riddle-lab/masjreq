@@ -134,10 +134,12 @@ export default function KnowledgePage() {
     const data = await apiGetJson<{ items: KpSummary[] }>("/api/v1/knowledge/kps");
     setKps(data.items);
     if (!selectedId && data.items.length) {
+      // Demo path: open the unapproved desk-limit note so Approve vs enterprise band is visible.
+      const deskNote = data.items.find((k) => k.id === "KP-CPTY-DESK-LIMIT-NOTE");
       const pending = data.items.find((k) =>
-        ["ready_for_review", "in_review", "extracted"].includes(k.status),
+        ["ready_for_review", "in_review", "extracted", "draft"].includes(k.status),
       );
-      setSelectedId(pending?.id ?? data.items[0].id);
+      setSelectedId(deskNote?.id ?? pending?.id ?? data.items[0].id);
     }
   }, [selectedId]);
 
