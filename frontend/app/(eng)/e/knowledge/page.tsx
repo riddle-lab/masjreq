@@ -6,7 +6,7 @@ import { PageHeader, SectionTitle } from "@/components/page-header";
 import { ConnectorBadges } from "@/components/eng/connector-badges";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { apiGetJson, apiPostJson, API_BASE } from "@/lib/api";
+import { apiGetJson, apiPostJson, API_BASE, toClientApiUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 type TabId = "create" | "review" | "catalog" | "conflicts" | "config";
@@ -242,7 +242,7 @@ export default function KnowledgePage() {
     form.append("file", file);
     form.append("uploaded_by", "governance_lead");
     try {
-      const res = await fetch(`${API_BASE}/api/v1/knowledge/documents`, {
+      const res = await fetch(toClientApiUrl("/api/v1/knowledge/documents"), {
         method: "POST",
         body: form,
       });
